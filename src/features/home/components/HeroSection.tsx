@@ -107,7 +107,7 @@ export function HeroSection() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-12 mt-20">
                     <div className="flex flex-col max-w-4xl">
                         <h1 className="sr-only">
-                            Desarrollo Web de Alto Rendimiento, Software a Medida y E-commerce en Nueva Esparta
+                            Jeisi Rosales, desarrollador Full Stack
                         </h1>
 
                         <div
