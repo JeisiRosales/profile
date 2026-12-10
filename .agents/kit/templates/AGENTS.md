@@ -22,15 +22,15 @@
 
 ## Execution Lanes
 Route every task through `.agents/kit/agents/orchestrator.md` (or invoke the specialist directly for Express tasks):
-- **Express Lane (1–2 files, bug fixes, minor UI tweaks):** Invoke `backend` or `frontend` directly -> run `unslop` -> pass typecheck/lint/tests *(run `security` audit if auth, permissions, external inputs/webhooks, sensitive data, or dependencies are touched)*. Do not create a `.agents/work/` folder.
+- **Express Lane (1–2 files, bug fixes, minor UI tweaks):** Invoke `backend` or `frontend` directly -> run `unslop` -> pass typecheck/lint/tests *(run `security` audit if auth, permissions, external inputs/webhooks, sensitive data, or dependencies are touched)* -> append a signed entry (maximum 6 lines) to `.agents/work/<YYYY-MM-DD>/<agent>.md`.
 - **Standard Lane (feature inside existing architecture):** `product-ux` (brief spec) -> *[approval]* -> `backend` / `frontend` -> `unslop` + deterministic checks -> `security` *(if auth, external inputs/webhooks, payments, sensitive data, or dependencies changed)* -> `reviewer`.
-- **Full Lane (new domain, DB schema change, or Greenfield setup):** Full pipeline (`orchestrator` -> `product-ux` -> *[approval]* -> `architect` -> *[approval]* -> `backend` -> `frontend` (sequential on a shared working tree; run parallel only when isolated git worktrees are active) -> `qa` -> `security` -> `reviewer`) tracked in `.agents/work/<YYYY-MM-DD>-<slug>/`.
+- **Full Lane (new domain, DB schema change, or Greenfield setup):** Full pipeline (`orchestrator` -> `product-ux` -> *[approval]* -> `architect` -> *[approval]* -> `backend` -> `frontend` (sequential on a shared working tree; run parallel only when isolated git worktrees are active) -> `qa` -> `security` -> `reviewer`) tracked in `.agents/work/<YYYY-MM-DD>/<slug>/`.
 
 ## How to Invoke (Subagent Entrypoints)
 CLI harnesses enforce a **1-level subagent limit** (a specialist subagent cannot spawn another subagent directly):
 - **Express tasks (1–2 files):** Invoke `@backend` or `@frontend` directly.
-- **Standard / Full tasks:** Always invoke `@orchestrator` as the top-level coordinator so it creates `.agents/work/<YYYY-MM-DD>-<slug>/plan.md`, dispatches specialists sequentially, and enforces Human Gates 1 and 2.
-- **Resuming across sessions:** Invoke `@orchestrator continue .agents/work/<YYYY-MM-DD>-<slug>/plan.md` to resume automatically from `Next Agent`.
+- **Standard / Full tasks:** Always invoke `@orchestrator` as the top-level coordinator so it creates `.agents/work/<YYYY-MM-DD>/<slug>/plan.md`, dispatches specialists sequentially, and enforces Human Gates 1 and 2.
+- **Resuming across sessions:** Invoke `@orchestrator continue .agents/work/<YYYY-MM-DD>/<slug>/plan.md` to resume automatically from `Next Agent`.
 
 ## Mandatory Guardrails
 - Follow `@.agents/kit/rules/ponytail.md` (`full` mode by default) on every code and architecture decision.

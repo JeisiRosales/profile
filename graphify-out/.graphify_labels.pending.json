@@ -15,7 +15,7 @@
   "13": "System Architecture & Layer Boundaries",
   "14": "Code, API & Git Conventions",
   "15": "Design System & Visual State",
-  "16": "Domain Glossary & Business Invariants",
+  "16": "Architect — Contracts, Schema & Module Boundaries",
   "17": "Backend — Domain Logic, APIs & Persistence",
   "18": "Frontend — UI Components, Views & Client State",
   "19": "QA — Integration, E2E & Regression Verification",
@@ -40,5 +40,16 @@
   "38": "sync-adapters.sh",
   "39": "templates/CLAUDE.md",
   "40": "CLAUDE.md",
-  "41": "postcss.config.mjs"
+  "41": "postcss.config.mjs",
+  "42": "Orchestrator — Triage, Routing & Quality Control",
+  "43": "Product & UX — Requirements, User Flows & Interface Specification",
+  "44": "Reviewer — Final Audit, Governance & Context Sync",
+  "45": "Backend — Domain Logic, APIs & Persistence",
+  "46": "Frontend — UI Components, Views & Client State",
+  "47": "QA — Integration, E2E & Regression Verification",
+  "48": "Security — Continuous AppSec, Dependency & Config Auditor",
+  "49": "Modular README Generator",
+  "50": "uninstall.sh",
+  "51": "update.sh",
+  "52": "express-log.md"
 }

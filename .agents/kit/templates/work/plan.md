@@ -1,5 +1,7 @@
 # Task: <Short Descriptive Title>
 
+> **Location:** `.agents/work/<YYYY-MM-DD>/<slug>/plan.md`
+
 - **Date:** `<YYYY-MM-DD>`
 - **Lane:** `<Standard | Full>`
 - **Status:** `<Planning | Gate 1 | Architecture | Gate 2 | Implementing | QA | Security | Review | Done>`

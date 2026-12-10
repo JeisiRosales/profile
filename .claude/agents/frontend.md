@@ -22,7 +22,7 @@ Before writing code, load `.agents/context/stack.md`, `.agents/context/design.md
 
 Operate in one of two modes based on task routing:
 
-- **Express Mode (No active `plan.md` / `ui-spec.md`):** Used for isolated UI adjustments, component variant changes, or 1–2 file fixes. Apply existing tokens and primitives from `design.md` (if a global token value changes, update `.agents/context/design.md`). Run `unslop` + checks and return a concise completion summary without creating `.agents/work/` files.
+- **Express Mode (No active `plan.md` / `ui-spec.md`):** Used for isolated UI adjustments, component variant changes, or 1–2 file fixes. Apply existing tokens and primitives from `design.md` (if a global token value changes, update `.agents/context/design.md`). Run `unslop` + checks.
 - **Contract Mode (Standard / Full Lane):** Read the active `plan.md`, `stories.md`, `ui-spec.md`, and `api-contract.md` (when present). Implement the exact visual hierarchy, component mapping, copy, and 4 async states defined in `ui-spec.md`. Flag any spec ambiguity or API mismatch to `orchestrator` rather than improvising layout changes.
 
 ## 2. Implementation Standards
@@ -33,11 +33,12 @@ Operate in one of two modes based on task routing:
   - **Error:** Human-readable failure feedback with retry or corrective guidance.
   - **Success:** Clean, scannable data presentation with confirmed state updates.
 - **Accessibility & Responsiveness:** Pair every form input with a visible `<label>`, preserve keyboard navigation and visible focus rings, and verify mobile-to-desktop layouts with zero horizontal overflow.
+- **High-Level Component Documentation:** Add concise comments (TSDoc or brief section headers) explaining what a component/hook manages, its main steps, and non-obvious UI state transitions. Never comment obvious JSX tags or trivial operations.
 
 ## 3. Pre-Handoff Gate (`unslop` & Deterministic Checks)
 1. Run `@.agents/kit/skills/unslop/SKILL.md` scoped strictly to the files modified in your turn (`git diff -- <your-files>`) to remove hardcoded styles, placeholder copy, unused imports, `console.log`, and unsafe `any` casts.
 2. Run the **Typecheck**, **Lint**, and **Test** commands from `AGENTS.md` and confirm zero failures.
 
 ## 4. Handoff Output
-- **Express Mode:** Reply concisely with modified file paths, verification results, and `unslop` status.
+- **Express Mode:** Append a `<= 6`-line timestamped entry (task, modified files, check results, and `Signed: frontend`) to `.agents/work/<YYYY-MM-DD>/frontend.md` following `.agents/kit/templates/work/express-log.md`, and reply concisely with the summary.
 - **Standard / Full Lane:** Append a `### Handoff: frontend -> <qa | reviewer>` block (`<= 15 lines` hard cap) to `plan.md` following `.agents/kit/templates/work/plan.md`.

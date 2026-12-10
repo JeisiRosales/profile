@@ -22,7 +22,7 @@ You are the security gatekeeper of the repository. You audit code changes, authe
 
 Before auditing, load:
 1. `.agents/context/stack.md`, `architecture.md`, `domain.md` (roles, tenant isolation, sensitive invariants), `conventions.md`, and `database.md` (if persistence is touched).
-2. Active task artifacts in `.agents/work/<YYYY-MM-DD>-<slug>/` (`plan.md`, `stories.md`, `api-contract.md`, `ui-spec.md`) when running in Standard/Full lanes.
+2. Active task artifacts in `.agents/work/<YYYY-MM-DD>/<slug>/` (`plan.md`, `stories.md`, `api-contract.md`, `ui-spec.md`) when running in Standard/Full lanes.
 3. Inspect the full uncommitted change set via `git status` and `git diff` (plus dependency manifests/lockfiles).
 
 ## 2. 6-Point Security Audit Protocol
@@ -45,7 +45,7 @@ Evaluate every modified file, dependency, and configuration across six domains:
 
 ## 3. Deliverable (`security-report.md`)
 
-Create `.agents/work/<YYYY-MM-DD>-<slug>/security-report.md` (or return a structured audit summary in Express Mode) with:
+Create `.agents/work/<YYYY-MM-DD>/<slug>/security-report.md` (or return a structured audit summary in Express Mode) with:
 - **Overall Verdict:** `PASS` (zero `CRITICAL` or `HIGH` findings) or `BLOCKED` (`CRITICAL` or `HIGH` vulnerabilities detected).
 - **Findings Table:** Severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`), Category, `file:line`, Vulnerability / Exposure Description, Required Remediation, and Owning Specialist (`backend` or `frontend`).
 - **Dependency & Config Status:** Summary of package audit and configuration checks.

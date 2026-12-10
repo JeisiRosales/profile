@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${AGENTS_KIT_REPO:-}"
+REPO_URL="${AGENTS_KIT_REPO:-https://github.com/JeisiRosales/agents-kit.git}"
 REPO_REF="${AGENTS_KIT_REF:-main}"
 CLEANUP_TMP=""
 
@@ -39,7 +39,7 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     -h|--help)
-      echo "Usage: agent-init [--provider <antigravity|claude|deepseek|opencode>] [--target <dir>] [--with-tools] [--readonly-kit] [--force] [--no-adapters]"
+      echo "Usage: agents-kit init [--provider <antigravity|claude|deepseek|opencode>] [--target <dir>] [--with-tools] [--readonly-kit] [--force] [--no-adapters]"
       exit 0
       ;;
     -*)
@@ -76,7 +76,7 @@ elif [ -n "$REPO_URL" ]; then
   echo "    [OK] Repository downloaded to temporary workspace."
 else
   echo "    [ERROR] Local kit files not found and AGENTS_KIT_REPO is not set." >&2
-  echo "    [HINT] Run via 'agent-init' or export AGENTS_KIT_REPO=\"https://github.com/<user>/agents-kit.git\"" >&2
+  echo "    [HINT] Run via 'agents-kit init' or export AGENTS_KIT_REPO=\"https://github.com/<user>/agents-kit.git\"" >&2
   exit 1
 fi
 
@@ -99,7 +99,10 @@ cp -R "$KIT_SRC/rules" "$TARGET_DIR/.agents/kit/rules"
 cp -R "$KIT_SRC/skills" "$TARGET_DIR/.agents/kit/skills"
 cp -R "$KIT_SRC/templates" "$TARGET_DIR/.agents/kit/templates"
 cp -R "$KIT_SRC/scripts" "$TARGET_DIR/.agents/kit/scripts"
-echo "    [OK] Installed agents, rules, skills, templates, and scripts."
+if [ -f "$KIT_SRC/README.md" ]; then
+  cp "$KIT_SRC/README.md" "$TARGET_DIR/.agents/kit/README.md"
+fi
+echo "    [OK] Installed agents, rules, skills, templates, scripts, and kit README."
 
 echo "==> [3/6] Seeding routers and persistent project memory (.agents/context/)..."
 CREATED_COUNT=0

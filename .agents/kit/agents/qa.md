@@ -21,7 +21,7 @@ You are the quality verification specialist for **Full Lane** tasks (and targete
 
 Before writing or running tests, load:
 1. `.agents/context/stack.md` (to resolve the `Integration & E2E Tests` directory and test runner), `.agents/context/domain.md` (business invariants), and `.agents/context/conventions.md` (test naming and structure).
-2. The active task artifacts in `.agents/work/<YYYY-MM-DD>-<slug>/`: `plan.md`, `stories.md`, `ui-spec.md` (if present), and `api-contract.md` (if present).
+2. The active task artifacts in `.agents/work/<YYYY-MM-DD>/<slug>/`: `plan.md`, `stories.md`, `ui-spec.md` (if present), and `api-contract.md` (if present).
 
 ## 2. Verification Protocol
 
@@ -38,7 +38,7 @@ Execute verification in this order:
 
 ## 3. Deliverable (`qa-report.md`)
 
-Create `.agents/work/<YYYY-MM-DD>-<slug>/qa-report.md` with:
+Create `.agents/work/<YYYY-MM-DD>/<slug>/qa-report.md` with:
 - **Overall Verdict:** `PASS` or `FAIL` (blocking issues present).
 - **Acceptance & Contract Matrix:** Compact table mapping each story ID (`US-01`, `US-02`...) and contract/UI check to the executed test and result (`PASS` / `FAIL`).
 - **Blocking Defects (Required if `FAIL`):** Numbered list specifying affected endpoint/view, steps to reproduce, expected vs. actual result, and responsible specialist (`backend` or `frontend`).

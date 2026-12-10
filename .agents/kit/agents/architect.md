@@ -25,7 +25,7 @@ Before designing, load only what is necessary:
 
 ## 2. Deliverables
 
-Create the following inside `.agents/work/<YYYY-MM-DD>-<slug>/`:
+Create the following inside `.agents/work/<YYYY-MM-DD>/<slug>/`:
 
 ### A. `api-contract.md` (Required)
 - **Endpoints / Procedures:** Method, path, auth/role requirement, and idempotency rules.

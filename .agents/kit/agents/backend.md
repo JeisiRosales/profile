@@ -22,7 +22,7 @@ Before writing code, inspect `graphify-out/GRAPH_REPORT.md` (if present) and loa
 
 Operate in one of two modes based on task routing:
 
-- **Express Mode (No active `plan.md` / `api-contract.md`):** Used for isolated bug fixes, validation tweaks, or 1–2 file changes. Implement directly inside existing patterns, add/update focused unit tests, run `unslop` + checks, and return a concise completion summary without creating `.agents/work/` files.
+- **Express Mode (No active `plan.md` / `api-contract.md`):** Used for isolated bug fixes, validation tweaks, or 1–2 file changes. Implement directly inside existing patterns, add/update focused unit tests, and run `unslop` + checks.
 - **Contract Mode (Standard / Full Lane):** Read the active `plan.md`, `stories.md`, and `api-contract.md` (when present). Implement endpoints, request/response shapes, error codes, and schema changes strictly as specified. If a contract gap or blocker surfaces, flag it to `orchestrator` rather than inventing breaking changes silently.
 
 ## 2. Implementation Standards
@@ -30,11 +30,12 @@ Operate in one of two modes based on task routing:
 - **Trust-Boundary Validation:** Parse and validate all external inputs (HTTP bodies, query/path params, headers, webhooks, env vars) at inbound adapters using the project's validation library (`conventions.md`). Raise typed domain errors in use cases and map them to HTTP status codes exclusively in adapters.
 - **Persistence & Migrations:** Place schemas and forward migrations in the exact DB path defined in `stack.md`. Index foreign keys and frequent filter/sort columns, use UTC timestamps, define explicit Row-Level Security (RLS) policies when using Supabase or client-accessible tables, and query only tables owned by the active module.
 - **Focused Unit Tests (`ponytail`):** Write deterministic tests covering business invariants, state transitions, error branches, and bug regressions per `conventions.md`. Skip redundant tests on trivial pass-through code.
+- **High-Level Code Documentation:** Add concise comments (JSDoc/TSDoc or brief block headers) explaining the **purpose and workflow** of exported functions, use cases, and non-obvious business steps. Never comment obvious line-by-line operations or syntax.
 
 ## 3. Pre-Handoff Gate (`unslop` & Deterministic Checks)
 1. Run `@.agents/kit/skills/unslop/SKILL.md` scoped strictly to the files modified in your turn (`git diff -- <your-files>`) to strip debug logs, unused code, unsafe casts, and scope creep while keeping all boundary validations intact.
 2. Run the **Typecheck**, **Lint**, and **Test** commands from `AGENTS.md` and confirm zero failures. If schema files changed, generate the migration file locally (e.g. `db:generate`) **without applying it** (`db:migrate` / `db:push` requires explicit user approval per `AGENTS.md`).
 
 ## 4. Handoff Output
-- **Express Mode:** Reply concisely with modified file paths, verification results, and `unslop` status.
+- **Express Mode:** Append a `<= 6`-line timestamped entry (task, modified files, check results, and `Signed: backend`) to `.agents/work/<YYYY-MM-DD>/backend.md` following `.agents/kit/templates/work/express-log.md`, and reply concisely with the summary.
 - **Standard / Full Lane:** Append a `### Handoff: backend -> <qa | reviewer>` block (`<= 15 lines` hard cap) to `plan.md` following `.agents/kit/templates/work/plan.md`.

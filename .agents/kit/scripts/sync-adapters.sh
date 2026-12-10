@@ -15,7 +15,7 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     -h|--help)
-      echo "Usage: sync-adapters.sh [--provider <antigravity|claude|deepseek|opencode>] [--target <dir>]"
+      echo "Usage: agents-kit sync [--provider <antigravity|claude|deepseek|opencode>] [--target <dir>]"
       exit 0
       ;;
     -*)
@@ -33,7 +33,7 @@ TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
 AGENTS_SRC="$TARGET_DIR/.agents/kit/agents"
 
 if [ ! -d "$AGENTS_SRC" ]; then
-  echo "[ERROR] $AGENTS_SRC not found. Run install.sh / agent-init first." >&2
+  echo "[ERROR] $AGENTS_SRC not found. Run 'agents-kit init' first." >&2
   exit 1
 fi
 
@@ -65,6 +65,11 @@ PROVIDER="${PROVIDER:-${ENV_PROVIDER:-${AGENTS_PROVIDER:-${PREV_PROVIDER:-${AUTO
 REASONING_MODEL="${ENV_REASONING:-${MODEL_REASONING:-}}"
 FAST_MODEL="${ENV_FAST:-${MODEL_FAST:-}}"
 
+# Sanitize Windows CRLF (\r) if adapters.env was edited on Windows
+PROVIDER="${PROVIDER//$'\r'/}"
+REASONING_MODEL="${REASONING_MODEL//$'\r'/}"
+FAST_MODEL="${FAST_MODEL//$'\r'/}"
+
 case "$PROVIDER" in
   antigravity|claude|deepseek)
     DEFAULT_OUT="$TARGET_DIR/.claude/agents"
@@ -85,6 +90,7 @@ case "$PROVIDER" in
 esac
 
 AGENTS_OUT="${ENV_OUT_DIR:-${AGENTS_OUT_DIR:-$DEFAULT_OUT}}"
+AGENTS_OUT="${AGENTS_OUT//$'\r'/}"
 mkdir -p "$AGENTS_OUT"
 echo "$PROVIDER" > "$TARGET_DIR/.agents/.provider"
 
@@ -124,6 +130,7 @@ done
 # Prune stale kit-managed agents (handles removed agents and provider switches)
 if [ -f "$SYNC_MANIFEST" ]; then
   while IFS= read -r prev; do
+    prev="${prev//$'\r'/}"
     if [ -n "$prev" ] && ! grep -Fxq "$prev" "$TMP_MANIFEST"; then
       case "$prev" in
         /*) stale_path="$prev" ;;

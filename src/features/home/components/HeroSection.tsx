@@ -9,7 +9,7 @@ import { SOCIALS } from "@/data/social.data";
 import { Button } from "@/components/ui/Button";
 import { SvgMascot } from "@/components/ui/mascot/SvgMascot";
 
-const FULL_TEXT = "DESARROLLO WEB DE ALTO RENDIMIENTO";
+const FULL_TEXT = "Jeisi Rosales, Desarrollador Full-Stack";
 const CHAR_DELAY_MS = 40;
 
 export function HeroSection() {
@@ -107,7 +107,7 @@ export function HeroSection() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-12 mt-20">
                     <div className="flex flex-col max-w-4xl">
                         <h1 className="sr-only">
-                            Jeisi Rosales, desarrollador Full Stack
+                            Desarrollador Full-Stack - LATAM
                         </h1>
 
                         <div

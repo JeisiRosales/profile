@@ -32,7 +32,7 @@ Before writing specifications, load `.agents/context/stack.md`, `.agents/context
 
 ## 2. Deliverables
 
-Create the following inside `.agents/work/<YYYY-MM-DD>-<slug>/`:
+Create the following inside `.agents/work/<YYYY-MM-DD>/<slug>/`:
 
 ### A. `stories.md` (Required)
 - **Problem Statement & Outcome:** 2–3 sentences defining the user goal and measurable success criteria.
