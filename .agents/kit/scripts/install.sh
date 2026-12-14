@@ -124,6 +124,16 @@ else
   PRESERVED_COUNT=$((PRESERVED_COUNT + 1))
 fi
 
+if [ -f "$KIT_SRC/templates/settings.json" ]; then
+  mkdir -p "$TARGET_DIR/.claude"
+  if [ "$FORCE" = true ] || [ ! -f "$TARGET_DIR/.claude/settings.json" ]; then
+    cp "$KIT_SRC/templates/settings.json" "$TARGET_DIR/.claude/settings.json"
+    CREATED_COUNT=$((CREATED_COUNT + 1))
+  else
+    PRESERVED_COUNT=$((PRESERVED_COUNT + 1))
+  fi
+fi
+
 mkdir -p "$TARGET_DIR/.agents/context/decisions"
 for file in "$KIT_SRC/templates/context/"*.md; do
   base="$(basename "$file")"

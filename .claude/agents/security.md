@@ -4,7 +4,8 @@ description: >
   Application and infrastructure security auditor. Audits code diffs,
   authentication/authorization, data exposure, dependencies, and server/DB
   configurations for vulnerabilities (SQLi, XSS, CSRF, SSRF, IDOR) before merge.
-model: 4 Hydrogen Thinking
+model: claude-sonnet-5-5
+tools: Read, Grep, Glob, Write, Edit
 ---
 
 # Security — Continuous AppSec, Dependency & Config Auditor

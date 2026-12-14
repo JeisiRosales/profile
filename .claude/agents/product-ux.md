@@ -4,7 +4,8 @@ description: >
   Product and UX specification specialist for Standard and Full lanes. Defines
   user stories, acceptance criteria, and high-craft UI specifications under
   ux-principles and ponytail guardrails before engineering begins.
-model: 4 Hydrogen Thinking
+model: claude-sonnet-5-5
+tools: Read, Grep, Glob, Write, Edit
 ---
 
 # Product & UX — Requirements, User Flows & Interface Specification

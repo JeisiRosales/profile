@@ -39,6 +39,7 @@ fi
 
 # Capture environment overrides before sourcing .agents/adapters.env
 ENV_PROVIDER="${AGENTS_PROVIDER:-}"
+ENV_PRO="${MODEL_PRO:-}"
 ENV_REASONING="${MODEL_REASONING:-}"
 ENV_FAST="${MODEL_FAST:-}"
 ENV_OUT_DIR="${AGENTS_OUT_DIR:-}"
@@ -62,13 +63,18 @@ fi
 
 # Precedence: CLI flag > env var > adapters.env > previous install > .opencode/ auto-detect > antigravity
 PROVIDER="${PROVIDER:-${ENV_PROVIDER:-${AGENTS_PROVIDER:-${PREV_PROVIDER:-${AUTO_PROVIDER:-antigravity}}}}}"
+PRO_MODEL="${ENV_PRO:-${MODEL_PRO:-}}"
 REASONING_MODEL="${ENV_REASONING:-${MODEL_REASONING:-}}"
 FAST_MODEL="${ENV_FAST:-${MODEL_FAST:-}}"
 
 # Sanitize Windows CRLF (\r) if adapters.env was edited on Windows
 PROVIDER="${PROVIDER//$'\r'/}"
+PRO_MODEL="${PRO_MODEL//$'\r'/}"
 REASONING_MODEL="${REASONING_MODEL//$'\r'/}"
 FAST_MODEL="${FAST_MODEL//$'\r'/}"
+
+# Fallback: if MODEL_PRO is unset, pro-tier agents inherit MODEL_REASONING
+EFFECTIVE_PRO="${PRO_MODEL:-$REASONING_MODEL}"
 
 case "$PROVIDER" in
   antigravity|claude|deepseek)
@@ -76,6 +82,9 @@ case "$PROVIDER" in
     ;;
   opencode)
     DEFAULT_OUT="$TARGET_DIR/.opencode/agent"
+    if [ -n "$PRO_MODEL" ] && [[ "$PRO_MODEL" != */* ]]; then
+      echo "[WARN] OpenCode models typically require 'provider/model' format (got '$PRO_MODEL')." >&2
+    fi
     if [ -n "$REASONING_MODEL" ] && [[ "$REASONING_MODEL" != */* ]]; then
       echo "[WARN] OpenCode models typically require 'provider/model' format (got '$REASONING_MODEL')." >&2
     fi
@@ -102,7 +111,11 @@ COUNT=0
 for src in "$AGENTS_SRC/"*.md; do
   [ -e "$src" ] || continue
   base="$(basename "$src")"
-  awk -v provider="$PROVIDER" -v r_model="$REASONING_MODEL" -v f_model="$FAST_MODEL" '
+  awk -v provider="$PROVIDER" -v p_model="$EFFECTIVE_PRO" -v r_model="$REASONING_MODEL" -v f_model="$FAST_MODEL" '
+    /^model_tier:[[:space:]]*pro[[:space:]]*$/ {
+      if (p_model != "") print "model: " p_model
+      next
+    }
     /^model_tier:[[:space:]]*reasoning[[:space:]]*$/ {
       if (r_model != "") print "model: " r_model
       next
@@ -111,12 +124,29 @@ for src in "$AGENTS_SRC/"*.md; do
       if (f_model != "") print "model: " f_model
       next
     }
+    /^model_tier:/ { next }
+    /^access_scope:[[:space:]]*read-only[[:space:]]*$/ {
+      if (provider == "opencode") {
+        print "permission:"
+        print "  edit:"
+        print "    \"*\": \"deny\""
+        print "  bash:"
+        print "    \"*\": \"deny\""
+      } else {
+        print "tools: Read, Grep, Glob"
+      }
+      next
+    }
     /^access_scope:[[:space:]]*docs-only[[:space:]]*$/ {
       if (provider == "opencode") {
         print "permission:"
         print "  edit:"
         print "    \"*\": \"deny\""
         print "    \".agents/**\": \"allow\""
+        print "  bash:"
+        print "    \"*\": \"deny\""
+      } else {
+        print "tools: Read, Grep, Glob, Write, Edit"
       }
       next
     }

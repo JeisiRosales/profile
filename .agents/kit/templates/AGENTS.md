@@ -13,12 +13,13 @@
 - **Domain glossary** (`.agents/context/domain.md`): Keep business terms in the project's domain language.
 
 ## Agent Roster (`.agents/kit/agents/`)
-`orchestrator` (triage & gates) · `product-ux` (stories & UI specs) · `architect` (contracts & schema) · `backend` (APIs & domain) · `frontend` (UI & state) · `qa` (E2E & regression) · `security` (AppSec, auth, deps & config audit) · `reviewer` (final diff & changelog)
+`orchestrator` (triage & gates) · `product-ux` (stories & UI specs) · `architect` (contracts & schema) · `backend` (APIs & domain) · `frontend` (UI & state) · `qa` (E2E & regression) · `security` (AppSec, auth, deps & config audit) · `reviewer` (diff & story/product verdict; orchestrator persists `review.md` & changelog)
 
 ## Context & Exploration Protocol
 1. **Graph first:** Check `graphify-out/GRAPH_REPORT.md` (if available) to trace dependencies before opening raw source files.
 2. **Dynamic paths:** Always read `.agents/context/stack.md` to resolve actual paths (UI package, DB/migrations, API, tests) before creating or moving files.
 3. **Lazy context:** Load `.agents/context/architecture.md`, `database.md`, `design.md`, `domain.md`, and `conventions.md` only when relevant to the active domain.
+4. **Product context (on demand):** Load `.agents/context/product.md` and `roadmap.md` only when they are populated (no `> STATUS: TEMPLATE` marker); they define product scope, non-goals, and sprint tickets.
 
 ## Execution Lanes
 Route every task through `.agents/kit/agents/orchestrator.md` (or invoke the specialist directly for Express tasks):
@@ -37,6 +38,7 @@ CLI harnesses enforce a **1-level subagent limit** (a specialist subagent cannot
 - Follow `@.agents/kit/rules/ux-principles.md` on every screen, component, or user flow.
 - Run `@.agents/kit/skills/unslop/SKILL.md` and project checks before any handoff, `security`, or `reviewer` audit.
 - Run `@.agents/kit/agents/security.md` before `reviewer` on all Full Lane tasks and any change touching auth, permissions, external inputs, sensitive data, or dependencies.
+- Use `@.agents/kit/skills/product-planner/SKILL.md` to define product scope and break it into `roadmap.md` tickets before planning a new product or sprint.
 
 ## Mandatory Human Execution Gate (Zero Unapproved Side Effects)
 Every agent is strictly forbidden from executing commands that push unreviewed changes or mutate external/persistent state without **explicit user confirmation** in the current turn:

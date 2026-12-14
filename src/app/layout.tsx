@@ -22,11 +22,13 @@ export const metadata: Metadata = {
   verification: {
     google: "SmhnsOccZ7BDBIqJ4ux5aX3TS2yBOMXGYPPbZipIfKI",
   },
-  title: "Desarrollador de software en la Isla de Margarita, Nueva Esparta | Jeisi Rosales",
-  description: "Desarrollo páginas web, e-commerce y productos digitales a medida que convierten ideas complejas en experiencias rápidas, sólidas y listas para crecer.",
+  title: "Desarrollador Full Stack, Nueva Esparta | Jeisi Rosales",
+  description: "Diseño y construyo aplicaciones web modernas, escalables y soluciones digitales pensadas para resolver problemas reales.",
   keywords: [
     "Desarrollador de software en Nueva Esparta",
+    "Desarrollador Full Stack LATAM",
     "Desarrollo web Margarita",
+    "Desarrollo Full Stack Margarita",
     "Programador web en Venezuela",
     "Desarrollo de software a medida",
     "Sistemas B2B escalables",
@@ -45,8 +47,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_VE",
     url: "https://profile.jeisi.workers.dev",
-    title: "Jeisi Rosales | Desarrollo Web de Alto Rendimiento",
-    description: "Desarrollo páginas web, e-commerce y productos digitales a medida que convierten ideas complejas en experiencias rápidas, sólidas y listas para crecer.",
+    title: "Jeisi Rosales | Desarrollador Full Stack",
+    description: "Diseño y construyo aplicaciones web modernas, escalables y soluciones digitales pensadas para resolver problemas reales.",
     siteName: "Jeisi Rosales Portfolio",
     images: [
       {
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Jeisi Rosales | Desarrollador Full-Stack",
-    description: "Desarrollo páginas web, e-commerce y productos digitales a medida que convierten ideas complejas en experiencias rápidas, sólidas y listas para crecer.",
+    description: "Diseño y construyo aplicaciones web modernas, escalables y soluciones digitales pensadas para resolver problemas reales.",
     images: ["/assets/logos/pixel-icon.png"],
   },
 

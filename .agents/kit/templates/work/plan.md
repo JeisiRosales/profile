@@ -26,7 +26,7 @@
 - [ ] **Implementation (`backend` / `frontend`):** Code implemented + `unslop` + typecheck/lint/unit tests passed
 - [ ] **Verification (`qa`):** Integration/E2E tests passed (`qa-report.md`)
 - [ ] **Security Audit (`security`):** PASS / BLOCKED (`security-report.md`)
-- [ ] **Audit & Sync (`reviewer`):** Approved (`review.md`) + `CHANGELOG.md` updated
+- [ ] **Audit & Sync (`reviewer`):** APPROVED verdict + orchestrator persisted `review.md`, `CHANGELOG.md`, and `roadmap.md` status
 
 ## Active Artifacts
 *(List only files actually created inside this task folder)*

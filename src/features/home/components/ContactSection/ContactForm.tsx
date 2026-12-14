@@ -109,7 +109,6 @@ export function ContactForm() {
                     type="submit"
                     variant="solid"
                     disabled={isSubmitting}
-                    icon={isSubmitting ? <Icon icon="ph:spinner-gap-bold" className="w-6 h-6 animate-spin" /> : <Icon icon="bi:send" className="w-5 h-5" />}
                     className="w-[200px] h-[60px]"
                 >
                     {isSubmitting ? '' : 'ENVIAR'}

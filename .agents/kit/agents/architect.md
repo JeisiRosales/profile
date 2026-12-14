@@ -4,7 +4,7 @@ description: >
   System and data architect for Full Lane tasks. Defines API contracts,
   database schema changes, module boundaries, and pragmatic ADRs under
   ponytail guardrails before implementation.
-model_tier: reasoning
+model_tier: pro
 access_scope: docs-only
 ---
 

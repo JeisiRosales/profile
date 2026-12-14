@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push*)",
+      "Bash(rm -rf*)",
+      "Bash(Remove-Item*-Recurse*)",
+      "Bash(pwsh*git push*)",
+      "Bash(powershell*git push*)",
+      "PowerShell(git push*)",
+      "PowerShell(rm -rf*)",
+      "PowerShell(Remove-Item*-Recurse*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Edit(.env)",
+      "Edit(.env.*)"
+    ]
+  }
+}

@@ -1,12 +1,10 @@
 "use client";
 
-import { SmartLink } from "@/components/ui/SmartLink";
 import { Container } from "@/components/ui/Container";
 import { TRUST_METRICS, TRUSTED_CLIENTS, TRUSTED_TESTIMONIALS, LATEST_PROJECT } from "@/features/home/data/trust.data";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { HorizontalLogoMarquee } from "./HorizontalLogoMarquee";
 import { TestimonialGlitch } from "./TestimonialGlitch";
-import { section } from "framer-motion/client";
 
 export function TrustSection() {
     const boxMinHeight = "min-h-[280px] md:min-h-[300px]";
@@ -41,34 +39,7 @@ export function TrustSection() {
                             </span>
                         </div>
 
-                        {/* COL 2: Lo más reciente */}
-                        <div className="flex flex-col h-full relative">
-                            <a
-                                href={LATEST_PROJECT.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`group flex flex-col justify-between p-6 h-full hover:bg-primary/5 transition-colors [-webkit-tap-highlight-color:transparent] ${boxMinHeight}`}
-                            >
-                                <span className="text-h3 uppercase text-left">
-                                    LO MÁS RECIENTE
-                                </span>
-
-                                <div className="flex-1 w-full flex flex-col items-center justify-center text-center gap-2">
-                                    <span className="text-lead font-semibold text-primary uppercase leading-tight group-hover:scale-105 transition-transform duration-300">
-                                        {LATEST_PROJECT.title}
-                                    </span>
-                                    <span className="text-tech-3 text-primary/60">
-                                        {LATEST_PROJECT.mainStack.join(" + ")}
-                                    </span>
-                                </div>
-
-                                <span className="text-subtitle text-left uppercase group-hover:text-accent transition-colors">
-                                    HAZ CLICK PARA VER
-                                </span>
-                            </a>
-                        </div>
-
-                        {/* COL 3: Marquee Horizontal */}
+                        {/* COL 2: Marquee Horizontal */}
                         <div className={`flex flex-col justify-between p-6 bg-background/50 overflow-hidden ${boxMinHeight}`}>
                             <span className="text-h3 uppercase text-left">
                                 ELLOS CONFÍAN
@@ -82,14 +53,14 @@ export function TrustSection() {
                                 SÉ PARTE DE ESTA LISTA
                             </span>
                         </div>
-                    </div>
 
-                    {/* FILA INFERIOR */}
-                    <div className="flex flex-col justify-between p-6 md:p-8 min-h-[220px] border-t border-primary/50">
-                        <span className="text-h3 uppercase mb-6">
-                            OPINIONES DE MI TRABAJO
-                        </span>
-                        <TestimonialGlitch TRUSTED_TESTIMONIALS_LIST={TRUSTED_TESTIMONIALS} />
+                        {/* COL 3: Testimonios */}
+                        <div className={`flex flex-col justify-between p-6 bg-primary text-cream overflow-hidden ${boxMinHeight}`}>
+                            <span className="text-h3 uppercase">
+                                OPINIONES DE MI TRABAJO
+                            </span>
+                            <TestimonialGlitch TRUSTED_TESTIMONIALS_LIST={TRUSTED_TESTIMONIALS} />
+                        </div>
                     </div>
                 </div>
             </Container>

@@ -4,7 +4,8 @@ description: >
   System and data architect for Full Lane tasks. Defines API contracts,
   database schema changes, module boundaries, and pragmatic ADRs under
   ponytail guardrails before implementation.
-model: 4 Hydrogen Thinking
+model: claude-opus-5-5
+tools: Read, Grep, Glob, Write, Edit
 ---
 
 # Architect — Contracts, Schema & Module Boundaries

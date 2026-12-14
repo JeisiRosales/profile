@@ -80,28 +80,8 @@ export function ProjectsSection() {
                             COTIZAR_PROYECTO
                         </Button>
                     </SmartLink>
-                    <style>{`
-                        @keyframes mascot-move-mobile {
-                            0% { left: 0%; transform: translateX(0%); }
-                            100% { left: 100%; transform: translateX(-100%); }
-                        }
-                        @keyframes mascot-move-desktop {
-                            0% { left: 0%; transform: translateX(0%); }
-                            100% { left: 30%; transform: translateX(-30%); }
-                        }
-                        .animate-mascot-project {
-                            animation: mascot-move-mobile 8s ease-in-out infinite alternate;
-                        }
-                        @media (min-width: 768px) {
-                            .animate-mascot-project {
-                                animation: mascot-move-desktop 8s ease-in-out infinite alternate;
-                            }
-                        }
-                    `}</style>
                     <div className="flex-1 relative h-[60px]">
-                        <div
-                            className="absolute top-0 animate-mascot-project hover:[animation-play-state:paused] active:[animation-play-state:paused]"
-                        >
+                        <div className="absolute top-0 animate-mascot-move">
                             <SvgMascot
                                 action="loop"
                                 accessory="headset"

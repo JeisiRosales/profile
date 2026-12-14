@@ -86,16 +86,6 @@ export function NavBar() {
                                 </SmartLink>
                             ))}
                         </nav>
-
-                        <SmartLink
-                            href="#contacto"
-                        >
-                            <Button
-                                variant={isSolid ? "accent" : "solid"}
-                                size="md"
-                                label="ENVIAR_MENSAJE"
-                            />
-                        </SmartLink>
                     </div>
                     <button
                         className={`md:hidden p-2 cursor-pointer transition-colors hover:text-accent z-50 ${isMenuOpen ? "opacity-0 pointer-events-none" : "opacity-100"}`}
@@ -123,7 +113,7 @@ export function NavBar() {
             >
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between w-full mb-8">
-                    <span className="text-primary text-h3 uppercase tracking-widest">Menú</span>
+                    <span className="text-primary text-h3 uppercase tracking-widest">Navegación</span>
                     <button
                         className="p-2 -mr-2 cursor-pointer transition-colors hover:text-accent text-primary"
                         onClick={() => setIsMenuOpen(false)}
@@ -146,20 +136,6 @@ export function NavBar() {
                         </SmartLink>
                     ))}
                 </nav>
-
-                <div className="mt-auto">
-                    <SmartLink
-                        href="#contacto"
-                        onClick={() => setIsMenuOpen(false)}
-                    >
-                        <Button
-                            variant="solid"
-                            size="md"
-                            label="ENVIAR_MENSAJE"
-                            className="w-full"
-                        />
-                    </SmartLink>
-                </div>
             </div>
         </>
     );

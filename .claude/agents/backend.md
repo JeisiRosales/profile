@@ -4,7 +4,7 @@ description: >
   Server-side implementation specialist. Builds domain logic, use cases, API
   handlers, persistence adapters, and database migrations in Express or
   Contract mode under ponytail and architectural guardrails.
-model: 4 Hydrogen
+model: gemini-4-hydrogen
 ---
 
 # Backend — Domain Logic, APIs & Persistence

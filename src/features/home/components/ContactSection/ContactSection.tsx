@@ -3,7 +3,7 @@ import { ContactForm } from "./ContactForm";
 
 export function ContactSection() {
     return (
-        <section id="contacto" className="w-full bg-cream/20 border-t border-primary/50">
+        <section id="contacto" className="w-full bg-background border-t border-primary/50">
             <Container>
 
                 <h2 className="text-h3 text-primary uppercase tracking-widest">

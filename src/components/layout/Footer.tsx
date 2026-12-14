@@ -27,12 +27,12 @@ export function Footer() {
                             />
                         </div>
                         <div className="flex flex-col text-left text-tech-3 md:text-subtitle">
-                            <span>Nueva Esparta</span>
+                            <span>Nueva Esparta,</span>
                             <span>Venezuela</span>
                         </div>
                     </div>
 
-                    <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center text-subtitle">
+                    <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center text-tech-3">
                         {FOOTER_NAV.map((link) => (
                             link.isExternal ? <SmartLink
                                 key={link.id}
@@ -52,7 +52,7 @@ export function Footer() {
                         ))}
                     </div>
 
-                    <div className="text-center md:text-right text-tech-3 md:text-subtitle whitespace-pre-line gap-4 shrink-0 flex flex-row items-center">
+                    <div className="text-center md:text-right text-subtitle whitespace-pre-line gap-4 shrink-0 flex flex-row items-center">
                         <p>
                             Hecho con amor, insomnio<br />
                             y demasiadas horas frente a la pc.

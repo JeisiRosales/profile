@@ -19,7 +19,7 @@ while [[ $# -gt 0 ]]; do
       echo ""
       echo "Options:"
       echo "  --target <dir>   Target project directory (defaults to current directory)"
-      echo "  --purge          Remove everything including .agents/context/, .agents/work/, AGENTS.md, and CLAUDE.md"
+      echo "  --purge          Remove everything including .agents/context/, .agents/work/, AGENTS.md, CLAUDE.md, and .claude/settings.json"
       exit 0
       ;;
     -*)
@@ -36,7 +36,7 @@ done
 TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
 
 echo "==> [1/3] Checking existing agents-kit installation..."
-if [ ! -d "$TARGET_DIR/.agents" ] && [ ! -d "$TARGET_DIR/.claude/agents" ] && [ ! -f "$TARGET_DIR/AGENTS.md" ] && [ ! -f "$TARGET_DIR/CLAUDE.md" ]; then
+if [ ! -d "$TARGET_DIR/.agents" ] && [ ! -d "$TARGET_DIR/.claude/agents" ] && [ ! -f "$TARGET_DIR/.claude/settings.json" ] && [ ! -f "$TARGET_DIR/AGENTS.md" ] && [ ! -f "$TARGET_DIR/CLAUDE.md" ]; then
   echo "    [INFO] No agents-kit installation found in $TARGET_DIR. Nothing to remove."
   exit 0
 fi
@@ -58,9 +58,10 @@ fi
 echo "==> [3/3] Cleaning up context and project routers..."
 if [ "$PURGE" = true ]; then
   rm -rf "$TARGET_DIR/.agents"
-  rm -f "$TARGET_DIR/AGENTS.md" "$TARGET_DIR/CLAUDE.md"
-  UNINSTALL_MODE="Full purge (removed engine, adapters, context, work, and routers)"
-  echo "    [OK] Purged .agents/, AGENTS.md, and CLAUDE.md completely."
+  rm -f "$TARGET_DIR/AGENTS.md" "$TARGET_DIR/CLAUDE.md" "$TARGET_DIR/.claude/settings.json"
+  rmdir "$TARGET_DIR/.claude" 2>/dev/null || true
+  UNINSTALL_MODE="Full purge (removed engine, adapters, settings, context, work, and routers)"
+  echo "    [OK] Purged .agents/, .claude/settings.json, AGENTS.md, and CLAUDE.md completely."
 else
   # Eliminar .agents solo si quedó completamente vacía
   rmdir "$TARGET_DIR/.agents" 2>/dev/null || true

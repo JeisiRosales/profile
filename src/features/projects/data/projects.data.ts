@@ -76,17 +76,4 @@ export const PROJECTS: Project[] = [
         liveUrl: "/",
         githubUrl: "https://github.com/JeisiRosales/profile"
     }
-    /*{
-        id: "Krumly",
-        slug: "Krumly-pedidos",
-        title: "Krumly",
-        category: "Tiendas Oline",
-        description: "Tienda virtual diseñada para un emprendimiento local, optimizada para gestionar el flujo de pedidos programados. Conecta directamente el catálogo interactivo con el cliente a través de WhatsApp, facilitando la gestión de inventario diario.",
-        mainStack: ["nextjs", "sanity", "tailwind"],
-        fullStack: ["nextjs", "sanity", "typescript", "tailwind", "framer", "seo"],
-        highlights: ["Agendamiento de Pedidos", "Catálogo Administrable", "Integración Directa WhatsApp"],
-        imagePath: "/assets/projects/crumly.webp",
-        deploymentDate: "2024-05-15",
-        clientId: "crumly"
-    }*/
 ];

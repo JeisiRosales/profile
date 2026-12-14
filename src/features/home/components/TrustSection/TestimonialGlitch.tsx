@@ -37,11 +37,11 @@ export function TestimonialGlitch({ TRUSTED_TESTIMONIALS_LIST }: { TRUSTED_TESTI
                     transition={{ duration: 0.4 }}
                     className="flex flex-col gap-6"
                 >
-                    <p className="text-lead text-primary/70 max-w-4xl">
+                    <p className="text-lead max-w-4xl">
                         {TRUSTED_TESTIMONIALS_LIST[index].text}
                     </p>
-                    <span className="text-subtitle uppercase text-primary/70">
-                        ~ {TRUSTED_TESTIMONIALS_LIST[index].client}
+                    <span className="text-subtitle uppercase">
+                        {">_"} {TRUSTED_TESTIMONIALS_LIST[index].client}
                     </span>
                 </motion.div>
             </AnimatePresence>

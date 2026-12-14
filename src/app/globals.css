@@ -143,3 +143,34 @@
     }
   }
 }
+
+/* 7. SHARED MASCOT TRACK ANIMATION */
+@keyframes mascot-move {
+  0% {
+    left: 0%;
+    transform: translateX(0%);
+  }
+
+  100% {
+    left: var(--mascot-travel, 100%);
+    transform: translateX(calc(var(--mascot-travel, 100%) * -1));
+  }
+}
+
+@layer utilities {
+  .animate-mascot-move {
+    --mascot-travel: 100%;
+    animation: mascot-move 8s ease-in-out infinite alternate;
+  }
+
+  .animate-mascot-move:hover,
+  .animate-mascot-move:active {
+    animation-play-state: paused;
+  }
+
+  @media (min-width: 768px) {
+    .animate-mascot-move {
+      --mascot-travel: 30%;
+    }
+  }
+}

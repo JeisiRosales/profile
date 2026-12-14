@@ -77,37 +77,29 @@ export function HeroSection() {
     const revealVisible = "opacity-100 translate-x-0";
 
     return (
-        <section id="hero" className="relative w-full min-h-screen flex flex-col pt-32 pb-12 overflow-hidden">
+        <section id="hero" className="relative w-full pt-48 pb-10 overflow-hidden">
 
             {/* IMAGEN DE FONDO */}
             <Image
                 src={background}
                 alt="Textura de fondo retro tech"
                 fill
-                className="object-[70%_0%] object-cover z-[-1] opacity-90"
+                sizes="100vw"
+                className="object-[70%_70%] object-cover z-[-1] opacity-90"
                 priority
             />
 
             {/* OVERLAY DE LECTURA (Degradado crema desde abajo/izquierda) */}
-            <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t md:bg-gradient-to-tr from-background via-background/20  to-transparent md:via-background/20" />
+            <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t md:bg-gradient-to-tr from-background via-background/20 to-transparent md:via-background/20" />
 
-            <div className="max-w-[1400px] w-full mx-auto px-6 md:px-16 lg:px-32 flex-1 flex flex-col justify-between relative z-10">
+            <div className="max-w-[1400px] w-full mx-auto px-6 md:px-16 lg:px-32 relative z-10">
+                {/* BLOQUE PRINCIPAL */}
+                <div className="flex flex-col">
 
-                {/* BLOQUE SUPERIOR (Alineado a la derecha) */}
-                <div className="flex flex-col items-end text-left mt-4 md:mt-8">
-                    <span className="text-display uppercase tracking-[0.1em] text-primary leading-none mb-4 opacity-30">
-                        CRAFT
-                    </span>
-                    <div className="flex flex-col gap-1 text-tech-3 text-primary opacity-50">
-                        <span>&gt;_ STATUS: DISPONIBLE PARA PROYECTOS</span>
-                    </div>
-                </div>
-
-                {/* BLOQUE INFERIOR (Izquierda: Textos / Derecha: Redes) */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-12 mt-20">
+                    {/* Textos y Mascota */}
                     <div className="flex flex-col max-w-4xl">
                         <h1 className="sr-only">
-                            Desarrollador Full-Stack - LATAM
+                            Desarrollador Full-Stack - LATAM - Venezuela
                         </h1>
 
                         <div
@@ -120,60 +112,72 @@ export function HeroSection() {
                         {/* Párrafo — aparece primero (delay 0ms) */}
                         <p
                             className={`text-lead text-primary/80 mb-10 max-w-xl leading-relaxed ${revealBase}
-                                ${isComplete ? revealVisible : revealHidden}`}
+                    ${isComplete ? revealVisible : revealHidden}`}
                         >
-                            Desarrollo páginas web, e-commerce y productos digitales a medida que convierten ideas complejas en experiencias rápidas, sólidas y listas para crecer.
+                            Construyo soluciones tecnológicas integrales. Aquí reúno los proyectos donde transformo ideas complejas en código limpio, arquitecturas sólidas y experiencias rápidas.
                         </p>
+                    </div>
 
-                        {/* CTA y Mascota — aparece segundo (delay 150ms) */}
+                    {/* FILA INFERIOR: Botón a la izquierda / Redes apiladas a la derecha */}
+                    <div className="w-full flex flex-row items-center gap-4">
+
+                        {/* CTA — aparece segundo (delay 150ms) */}
                         <div
-                            className={`flex items-center gap-4 md:gap-6 ${revealBase} [transition-delay:150ms]
-                                ${isComplete ? revealVisible : revealHidden}`}
+                            className={`flex items-center ${revealBase} [transition-delay:150ms]
+                    ${isComplete ? revealVisible : revealHidden}`}
                         >
                             <SmartLink href="#contacto">
                                 <Button
                                     variant="solid"
                                     size="md"
-                                    label="COTIZAR_PROYECTO"
+                                    label="CONTACTAR"
                                 />
                             </SmartLink>
+                        </div>
 
-                            <SvgMascot
-                                action="idle"
-                                size={60}
-                                message="Hola! Soy JC"
-                            />
+                        {/* Redes sociales apiladas (GitHub arriba, LinkedIn abajo) — aparecen tercero (delay 300ms) */}
+                        <div
+                            className={`flex flex-col gap-1 text-tech-2 text-primary ${revealBase} [transition-delay:300ms]
+                ${isComplete ? revealVisible : revealHidden}`}
+                        >
+                            <a
+                                href={SOCIALS[0].url!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 sm:gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
+                            >
+                                <span>[</span>
+                                <Icon icon="ph:github-logo-fill" className="w-6 h-6" />
+                                <span>]</span>
+                            </a>
+
+                            <a
+                                href={SOCIALS[1].url!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 sm:gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
+                            >
+                                <span>[</span>
+                                <Icon icon="ph:linkedin-logo-fill" className="w-6 h-6" />
+                                <span>]</span>
+                            </a>
+                        </div>
+
+                        {/* Mascota — aparece cuarto (delay 450ms) */}
+                        <div
+                            className={`relative w-full h-[50px] ${revealBase} [transition-delay:450ms]
+        ${isComplete ? revealVisible : revealHidden}`}
+                        >
+                            <div className="absolute top-0 animate-mascot-move">
+                                <SvgMascot
+                                    action="walk"
+                                    accessory="cap"
+                                    size={55}
+                                    message="Hola! Soy JC"
+                                />
+                            </div>
                         </div>
                     </div>
-
-                    {/* Redes sociales — aparecen tercero (delay 300ms) */}
-                    <div
-                        className={`flex md:flex-col text-tech-2 text-primary md:text-cream ${revealBase} [transition-delay:300ms]
-                        ${isComplete ? revealVisible : revealHidden}`}
-                    >
-                        <a
-                            href={SOCIALS[0].url!}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
-                        >
-                            <span>[</span>
-                            <Icon icon="ph:github-logo-fill" className="w-6 h-6" />
-                            <span>]</span>
-                        </a>
-
-                        <a
-                            href={SOCIALS[1].url!}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
-                        >
-                            <span>[</span>
-                            <Icon icon="ph:linkedin-logo-fill" className="w-6 h-6" />
-                            <span>]</span>
-                        </a>
-                    </div>
-
                 </div>
             </div>
         </section>

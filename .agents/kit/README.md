@@ -23,16 +23,18 @@ agents-kit/
 ├── skills/
 │   ├── bootstrap-context/  # Populate project context from verified repository facts
 │   ├── readme-generator/   # Generate modular, evidence-based README files
-│   └── unslop/             # Review and clean the current change diff
+│   ├── unslop/             # Review and clean the current change diff
+│   └── product-planner/    # Product discovery and sprint planning (on demand)
 └── templates/
     ├── AGENTS.md           # Project agent router
     ├── CLAUDE.md           # Claude entry point
     ├── adapters.env        # Optional provider and model settings
-    ├── context/            # Project context starter files
+    ├── settings.json       # Seeded .claude/settings.json deny-list (push, rm -rf, .env*)
+    ├── context/            # Project context starters (product, roadmap, stack, ...)
     └── work/               # Standard task plan and Express daily-log templates
 ```
 
-The installer places reusable kit files under `.agents/kit/`, seeds project routers and context when they do not already exist, and generates provider adapters. Project context (`.agents/context/`) and task records (`.agents/work/`) are kept separate from the reusable kit.
+The installer places reusable kit files (including a copy of this `README.md`) under `.agents/kit/`, seeds project routers and context when they do not already exist, and generates provider adapters. Project context (`.agents/context/`) and task records (`.agents/work/`) are kept separate from the reusable kit.
 
 ### Agent Roles
 
@@ -45,7 +47,7 @@ The installer places reusable kit files under `.agents/kit/`, seeds project rout
 | `frontend` | UI components, client state, accessibility, and API integration |
 | `qa` | Integration, E2E, and regression verification |
 | `security` | Application, dependency, and configuration audits |
-| `reviewer` | Diff review, context synchronization, and changelog updates |
+| `reviewer` | Diff, story and product verdict (orchestrator persists `review.md` and the changelog) |
 
 ### Execution Lanes
 
@@ -56,6 +58,10 @@ The installer places reusable kit files under `.agents/kit/`, seeds project rout
 ## Prerequisites & Configuration
 
 Git and Bash are needed to run the shell scripts. `uv` is optional and is only consulted when `install.sh --with-tools` is used to install the optional `graphifyy` tool.
+
+### Agent Access Scopes and Project Safety
+
+`agents/*.md` frontmatter may declare an `access_scope` that `sync-adapters.sh` compiles into provider permissions: `read-only` (`Read, Grep, Glob`; no writes, no terminal) for `reviewer`, and `docs-only` (`Read, Grep, Glob, Write, Edit`; no terminal) for `product-ux`, `architect`, and `security`. On OpenCode, `docs-only` writes are additionally scoped to `.agents/**`. Outside OpenCode, `tools:` cannot restrict paths, so `install.sh` seeds `.claude/settings.json` with a project-wide deny-list (`git push`, `rm -rf`, `pwsh`/`powershell`, `Remove-Item -Recurse`, and `Read`/`Write`/`Edit` of `.env*`); it is created only when missing or with `--force`, and `uninstall.sh --purge` removes it.
 
 The installer and update script use these source settings:
 
@@ -69,8 +75,9 @@ The installer and update script use these source settings:
 | Variable | Required | Description |
 | --- | --- | --- |
 | `AGENTS_PROVIDER` | No | Provider: `antigravity`, `claude`, `deepseek`, or `opencode`. |
-| `MODEL_REASONING` | No | Model ID for reasoning-tier agents. |
-| `MODEL_FAST` | No | Model ID for fast-tier agents. |
+| `MODEL_PRO` | No | Model ID for pro-tier agents (`orchestrator`, `architect`). Falls back to `MODEL_REASONING` if unset. |
+| `MODEL_REASONING` | No | Model ID for reasoning-tier agents (`product-ux`, `security`, `reviewer`). |
+| `MODEL_FAST` | No | Model ID for fast-tier agents (`backend`, `frontend`, `qa`). |
 | `AGENTS_OUT_DIR` | No | Override the generated agent output directory. |
 
 Without model overrides, the generated adapters omit `model` and defer to the host tool's default.
@@ -188,12 +195,13 @@ Reload your profile with `. $PROFILE` (or open a new terminal). All script flags
 
 ## Using the Kit in a Target Project
 
-1. **Configure models (optional):** Edit `.agents/adapters.env` to set `MODEL_REASONING` and `MODEL_FAST`, then run `agents-kit sync` (or `bash .agents/kit/scripts/sync-adapters.sh`).
+1. **Configure models (optional):** Edit `.agents/adapters.env` to set `MODEL_PRO`, `MODEL_REASONING`, and `MODEL_FAST`, then run `agents-kit sync` (or `bash .agents/kit/scripts/sync-adapters.sh`).
 2. **Initialize project context:**
    - **Existing codebase:** Run `@.agents/kit/skills/bootstrap-context/SKILL.md` in your assistant to populate `.agents/context/` from verified repository files.
    - **Greenfield project:** Start with `@orchestrator` to define the stack and domain before writing code.
+   - **Product scope and sprints (on demand):** Run `@.agents/kit/skills/product-planner/SKILL.md` to write `.agents/context/product.md` and `.agents/context/roadmap.md` (`T-01…` tickets with their lane and state).
 3. **Execute tasks:** Route small fixes through the **Express** lane (`.agents/work/<YYYY-MM-DD>/<agent>.md`) or features through **Standard** / **Full** lanes (`.agents/work/<YYYY-MM-DD>/<slug>/plan.md`).
 
 ## Provider Adapter Output
 
-`sync-adapters.sh` writes `antigravity`, `claude`, and `deepseek` agents to `.claude/agents/`. For `opencode`, it writes to `.opencode/agent/` and emits edit permissions for documentation-only roles.
+`sync-adapters.sh` writes `antigravity`, `claude`, and `deepseek` agents to `.claude/agents/`. For `opencode`, it writes to `.opencode/agent/` and emits `read-only`/`docs-only` permissions for restricted roles.
