@@ -1,11 +1,14 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { Project } from "../data/projects.data";
 import { TechBadge } from "@/components/ui/TechBadge";
+
+/** Must match the `scroll-my-20` class (5rem) on the card. */
+const SCROLL_MARGIN_PX = 80;
 
 interface ProjectCardProps {
     project: Project;
@@ -16,6 +19,31 @@ interface ProjectCardProps {
 export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const detailsId = useId();
+    const articleRef = useRef<HTMLElement>(null);
+    const isFirstRender = useRef(true);
+
+    // After the accordion swap finishes (animation is 250ms), re-center this card
+    // so a short card does not end up off-screen when a taller one collapsed above it.
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+        if (!isExpanded) return;
+
+        const timer = window.setTimeout(() => {
+            const el = articleRef.current;
+            if (!el) return;
+            const fitsViewport = el.getBoundingClientRect().height + SCROLL_MARGIN_PX * 2 <= window.innerHeight;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            el.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: fitsViewport ? "center" : "start",
+            });
+        }, 300);
+
+        return () => window.clearTimeout(timer);
+    }, [isExpanded]);
 
     const images = project.images ?? [];
     const hasImages = images.length > 0;
@@ -37,7 +65,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
     };
 
     return (
-        <article className="border border-primary/50 bg-background flex flex-col">
+        <article ref={articleRef} className="scroll-my-20 border border-primary/50 bg-background flex flex-col shadow-[6px_6px_0_0_var(--color-accent)]">
             <button
                 type="button"
                 onClick={onToggle}

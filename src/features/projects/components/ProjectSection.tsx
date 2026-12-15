@@ -80,8 +80,7 @@ export function ProjectsSection() {
                     </p>
                     <div className="flex items-center gap-4 md:gap-6 w-full">
                         <SmartLink href="#contacto" className="shrink-0 z-10">
-                            <Button variant="accent" size="md">
-                                CONTACTAR
+                            <Button variant="accent" size="md" label="CONTACTAR">
                             </Button>
                         </SmartLink>
                         <div className="flex-1 relative h-[60px]">

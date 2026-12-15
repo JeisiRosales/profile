@@ -85,7 +85,7 @@ export function HeroSection() {
                 alt="Textura de fondo retro tech"
                 fill
                 sizes="100vw"
-                className="object-[70%_70%] object-cover z-[-1] opacity-90"
+                className="object-top object-cover z-[-1] opacity-90"
                 priority
             />
 

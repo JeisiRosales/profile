@@ -4,8 +4,8 @@ export function Container({ children, className = "" }: { children: ReactNode; c
     return (
         <section className={`
             w-full max-w-[1400px] mx-auto 
-            px-6 md:px-16 lg:px-32
-            py-12 md:py-24 lg:py-32
+            px-6 md:px-12 lg:px-18
+            py-12 md:py-18 lg:py-24
             ${className}`}>
             {children}
         </section>

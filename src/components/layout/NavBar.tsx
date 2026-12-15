@@ -7,6 +7,9 @@ import pixelPortail from "@public/assets/logos/pixel-portail.webp";
 import { MAIN_NAV } from "@/data/navigation.data";
 import { SmartLink } from "../ui/SmartLink";
 
+/** Time without scroll events before the navbar reappears. */
+const SCROLL_IDLE_MS = 300;
+
 export function NavBar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
@@ -16,6 +19,7 @@ export function NavBar() {
     useEffect(() => {
         let lastScrollY = window.scrollY;
         setIsScrolled(lastScrollY > 50);
+        let idleTimer: number | undefined;
 
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
@@ -32,10 +36,17 @@ export function NavBar() {
             }
 
             lastScrollY = currentScrollY;
+
+            // Reveal the bar again once scrolling stops.
+            window.clearTimeout(idleTimer);
+            idleTimer = window.setTimeout(() => setIsVisible(true), SCROLL_IDLE_MS);
         };
 
         window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.clearTimeout(idleTimer);
+            window.removeEventListener("scroll", handleScroll);
+        };
     }, [isMenuOpen]);
 
     // Bloquear el scroll del body cuando el menú móvil está abierto
