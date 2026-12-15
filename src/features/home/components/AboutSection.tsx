@@ -4,30 +4,8 @@ import { useEffect, useState, type KeyboardEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { TechBadge } from "@/components/ui/TechBadge";
 import profilePicture from "@public/assets/about/about.jpeg";
-import { INFRA_DATA } from "../data/infra.data";
-
-const STACK_COPY: Record<string, { label: string; description: string }> = {
-    frontend: {
-        label: "Frontend",
-        description:
-            "Interfaces rápidas, claras y adaptadas a cualquier pantalla para que tus usuarios encuentren todo sin esfuerzo.",
-    },
-    datos: {
-        label: "Datos y lógica",
-        description:
-            "Bases de datos seguras y reglas de negocio ordenadas para que tu información esté siempre protegida y disponible.",
-    },
-    infra: {
-        label: "Infraestructura",
-        description:
-            "Servidores globales con protección automática para que tu proyecto esté en línea todo el tiempo y cargue rápido.",
-    },
-    workflows: {
-        label: "Calidad y flujo",
-        description:
-            "Pruebas, orden en el código y entregas continuas para que cada mejora salga rápido y sin romper nada.",
-    },
-};
+import { getInfraData } from "../data/infra.data";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 function formatVetTime() {
     const formatted = new Intl.DateTimeFormat("es-VE", {
@@ -41,38 +19,43 @@ function formatVetTime() {
 }
 
 export function AboutSection() {
+    const { locale, t } = useLanguage();
+    const infraData = getInfraData(locale);
+
     const [activeTabIndex, setActiveTabIndex] = useState(0);
     const [vetTime, setVetTime] = useState("--:-- VET");
 
     useEffect(() => {
         const updateClock = () => setVetTime(formatVetTime());
-        updateClock();
+        const rafId = window.requestAnimationFrame(updateClock);
         const intervalId = window.setInterval(updateClock, 30_000);
-        return () => window.clearInterval(intervalId);
+        return () => {
+            window.cancelAnimationFrame(rafId);
+            window.clearInterval(intervalId);
+        };
     }, []);
 
     const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
         let nextIndex: number | null = null;
 
         if (event.key === "ArrowRight") {
-            nextIndex = (index + 1) % INFRA_DATA.length;
+            nextIndex = (index + 1) % infraData.length;
         } else if (event.key === "ArrowLeft") {
-            nextIndex = (index - 1 + INFRA_DATA.length) % INFRA_DATA.length;
+            nextIndex = (index - 1 + infraData.length) % infraData.length;
         } else if (event.key === "Home") {
             nextIndex = 0;
         } else if (event.key === "End") {
-            nextIndex = INFRA_DATA.length - 1;
+            nextIndex = infraData.length - 1;
         }
 
         if (nextIndex !== null) {
             event.preventDefault();
             setActiveTabIndex(nextIndex);
-            document.getElementById(`stack-tab-${INFRA_DATA[nextIndex].id}`)?.focus();
+            document.getElementById(`stack-tab-${infraData[nextIndex].id}`)?.focus();
         }
     };
 
-    const activeCategory = INFRA_DATA[activeTabIndex];
-    const activeCopy = STACK_COPY[activeCategory.id];
+    const activeCategory = infraData[activeTabIndex];
 
     return (
         <section id="sobre-mi">
@@ -80,10 +63,12 @@ export function AboutSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 bg-primary/50 p-px">
                     {/* 01 // SOBRE MÍ */}
                     <div className="lg:col-span-7 bg-cream text-primary p-6 md:p-8 flex flex-col justify-between gap-6">
-                        <h2 className="text-display uppercase text-primary mb-2">SOBRE MÍ</h2>
+                        <h2 className="text-display uppercase text-primary mb-2">
+                            {t.about.title}
+                        </h2>
                         <div className="flex flex-col gap-4">
                             <p className="text-body text-primary/80 leading-relaxed">
-                                Soy Jeisi Rosales, desarrollador Full-Stack comprometido con entregar software de calidad. Me muevo entre la lógica del sistema y los detalles visuales para construir herramientas claras, rápidas y fáciles de usar.
+                                {t.about.bio}
                             </p>
                         </div>
                     </div>
@@ -91,27 +76,35 @@ export function AboutSection() {
                     {/* 02 // UBICACIÓN Y HORARIO */}
                     <div className="lg:col-span-5 bg-secundary text-cream p-6 md:p-8 flex flex-col justify-between gap-6">
                         <span className="font-mono text-tech-3 uppercase tracking-wider text-cream/70">
-                            02 // UBICACIÓN Y HORARIO
+                            {t.about.locationHeader}
                         </span>
                         <dl className="grid grid-cols-1 gap-3 font-mono text-sm">
                             <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
-                                <dt className="text-tech-3 uppercase text-cream/70">UBICACIÓN</dt>
-                                <dd className="text-right">Isla de Margarita, VE</dd>
+                                <dt className="shrink-0 text-tech-3 uppercase text-cream/70">
+                                    {t.about.locationLabel}
+                                </dt>
+                                <dd className="text-right">{t.about.locationValue}</dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
-                                <dt className="text-tech-3 uppercase text-cream/70">HORA LOCAL</dt>
+                                <dt className="shrink-0 text-tech-3 uppercase text-cream/70">
+                                    {t.about.localTimeLabel}
+                                </dt>
                                 <dd className="text-right tabular-nums">{vetTime}</dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
-                                <dt className="text-tech-3 uppercase text-cream/70">DISPONIBILIDAD</dt>
+                                <dt className="shrink-0 text-tech-3 uppercase text-cream/70">
+                                    {t.about.availabilityLabel}
+                                </dt>
                                 <dd className="flex items-center gap-2 text-right">
                                     <span className="inline-block w-2 h-2 bg-secundary" aria-hidden="true" />
-                                    <span>Disponible para proyectos</span>
+                                    <span>{t.about.availabilityValue}</span>
                                 </dd>
                             </div>
                             <div className="flex items-baseline justify-between gap-4">
-                                <dt className="text-tech-3 uppercase text-cream/70">ENFOQUE</dt>
-                                <dd className="text-right">Desarrollo web full stack</dd>
+                                <dt className="shrink-0 text-tech-3 uppercase text-cream/70">
+                                    {t.about.focusLabel}
+                                </dt>
+                                <dd className="text-right">{t.about.focusValue}</dd>
                             </div>
                         </dl>
                     </div>
@@ -143,14 +136,13 @@ export function AboutSection() {
 
                         <div
                             role="tablist"
-                            aria-label="Stack tecnológico"
+                            aria-label={t.about.stackTablistAriaLabel}
                             className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap gap-4 border-b border-cream/20 pb-3"
                         >
-                            {INFRA_DATA.map((item, index) => {
+                            {infraData.map((item, index) => {
                                 const isActive = index === activeTabIndex;
                                 const tabId = `stack-tab-${item.id}`;
                                 const panelId = `stack-panel-${item.id}`;
-                                const label = STACK_COPY[item.id]?.label ?? item.title;
 
                                 return (
                                     <button
@@ -168,7 +160,7 @@ export function AboutSection() {
                                             : "text-cream/70 hover:text-cream"
                                             }`}
                                     >
-                                        {label}
+                                        {item.title}
                                     </button>
                                 );
                             })}
@@ -181,7 +173,7 @@ export function AboutSection() {
                             className="flex flex-col gap-5 text-sm leading-relaxed"
                         >
                             <p className="text-lead text-cream/90 leading-relaxed">
-                                {activeCopy?.description ?? activeCategory.description}
+                                {activeCategory.description}
                             </p>
                             <div className="flex flex-wrap text-cream gap-2">
                                 {activeCategory.techKeys.map((tech) => (

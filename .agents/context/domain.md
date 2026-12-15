@@ -1,36 +1,32 @@
 # Domain Glossary & Business Invariants
 
-> Lazy-loaded business context for `product-ux`, `architect`, `backend`, `frontend`, and `reviewer`. Keep core domain terms and legal/commercial concepts in the project's domain language while mapping them to English code identifiers.
+> Lazy-loaded business context. Domain terms stay in the project's language (Spanish); code identifiers in English.
 
 ## Product Scope & Actors
-- **Core Purpose:** `<TODO: 1–2 sentences explaining the problem solved and target market>`
-- **Primary Locale / Currency:** `<TODO: e.g. es-VE / USD & VES | en-US / USD>`
+- **Core Purpose:** Personal portfolio of Jeisi Rosales, Full-Stack developer (Nueva Esparta, Venezuela), showcasing completed projects and capturing contact leads. (Inferred from `layout.tsx` metadata and `Footer.tsx`; confirm.)
+- **Primary Locale / Currency:** Bilingual UI (`es` / `en`) with canonical Spanish (`es`) fallback (`jr_locale` cookie + `Accept-Language` auto-detection); owner-bound lead notifications remain in Spanish. Currency: `<TODO: needs human input>`
 
 | Actor / Role | Description | Primary Capabilities |
 | :--- | :--- | :--- |
-| `<TODO: Admin>` | `<TODO: Organization owner or system manager>` | `<TODO: Manages settings, billing, and team members>` |
-| `<TODO: Operator / Member>` | `<TODO: Day-to-day operational user>` | `<TODO: Creates and processes core domain records>` |
+| Visitor / prospective client | Anonymous site visitor | Browse sections and projects, submit the contact form |
+| Owner | Site author | Receives leads by email (no admin UI) |
 
 ## Ubiquitous Language (Domain Glossary)
-*(Map real-world business terminology to exact code/schema identifiers so naming stays consistent across UI, API, and DB)*
 
 | Domain Term | Code Identifier | Definition & Boundaries |
 | :--- | :--- | :--- |
-| `<TODO: e.g. Comprobante / Invoice>` | `Invoice` | `<TODO: Official billing document issued once a payment is confirmed; immutable after issuance>` |
-| `<TODO: e.g. Suscripción / Plan>` | `Subscription` | `<TODO: Recurring billing cycle tied to an organization workspace>` |
+| Proyecto | `Project` (`projects.data.ts`) | Portfolio entry: id, slug, title, category, stack, highlights, images, dates, URLs, optional `story` |
+| Historia (Reto / Satisfacción / Aprendizajes) | `ProjectStory` | `challenge`, `satisfaction`, `lessonsLearned` |
+| Contacto / Lead | `ContactFormValues` | `name`, `email`, `message` submitted from the contact form |
 
 ## Business Invariants (Never Violate)
-*(Hard domain rules that must be enforced in Domain/Application layers regardless of UI or API caller)*
-
-- **Ownership & Tenant Isolation:** `<TODO: e.g. Every record belongs to a single workspace/organization; cross-tenant reads or writes are strictly forbidden>`
-- **Financial / Numeric Precision:** `<TODO: e.g. Store monetary amounts as integer minor units (cents) or fixed-precision decimals; never use floating-point math>`
-- **Immutability Rules:** `<TODO: e.g. Finalized/paid records cannot be edited in place; adjustments require a credit note or reversal entry>`
+- **Contact input:** `name` ≥ 2 chars, valid `email`, `message` ≥ 10 chars (`contact.schema.ts`, emitting locale-agnostic validation keys); validated on client and again in the Server Action.
+- **Owner lead notification:** Inbound contact email notifications (`[NUEVO LEAD]`) remain in Spanish regardless of active UI locale.
+- **Secrets:** `RESEND_API_KEY` is read from env on the server only.
+- **Project live link:** `ProjectCard` hides the live URL for `id === "jeisi-rosales-portfolio"`.
 
 ## Entity Lifecycles & State Transitions
-*(Document valid status flows to prevent illegal state jumps)*
-
-- **`<TODO: Order / Request>`:** `draft` -> `pending` -> `approved` -> `completed` *(terminal)* | `cancelled` *(terminal from `draft` or `pending` only)*
-- **`<TODO: Payment>`:** `unpaid` -> `processing` -> `settled` | `failed`
+None observed.
 
 ## Regional & Regulatory Constraints
-- `<TODO: e.g. Tax ID validation rules, invoice numbering sequences, timezone handling (UTC storage, local display)>`
+`<TODO: needs human input>`

@@ -3,35 +3,34 @@
 > Single source of truth for technologies and physical paths in this repository. Agents must resolve all file creation and imports against this map.
 
 ## Core Technologies
-- **Repository Shape:** `<TODO: Single-repo | Monorepo (Turborepo / pnpm workspaces)>`
-- **Language & Runtime:** `<TODO: TypeScript / Node.js 22 | Python 3.12 | Go>`
-- **Package Manager:** `<TODO: pnpm | npm | bun | uv>`
-- **Frontend Framework:** `<TODO: Next.js | React + Vite | Astro | None>`
-- **Styling & UI System:** `<TODO: Tailwind CSS + shadcn/ui | CSS Modules>`
-- **Backend Framework:** `<TODO: NestJS | Fastify | Hono | Next.js Route Handlers | FastAPI>`
-- **Database & ORM:** `<TODO: PostgreSQL + Drizzle | Prisma | Supabase>`
-- **Testing Runner:** `<TODO: Vitest | Jest | Playwright | Pytest>`
+- **Repository Shape:** Single-repo
+- **Language & Runtime:** TypeScript 5 (`strict`), Node.js 24.12.0 (`.nvmrc`), React 19.2
+- **Package Manager:** npm (`package-lock.json`)
+- **Frontend Framework:** Next.js 16.3 (App Router)
+- **Styling & UI System:** Tailwind CSS v4 (`@theme` in `src/app/globals.css`), custom primitives, `framer-motion`, `@iconify/react`
+- **Backend Framework:** Next.js Server Actions (`"use server"`); no route handlers
+- **Database & ORM:** None
+- **Testing Runner:** None configured
+- **Deployment:** Cloudflare Workers via `@opennextjs/cloudflare` (`wrangler.jsonc`, scripts `build:worker`, `deploy`, `preview`)
 
 ## Dynamic Project Paths
 *(Use these exact paths when generating modules, migrations, components, or tests)*
 
 | Logical Role | Target Path in Repo | Notes |
 | :--- | :--- | :--- |
-| **UI Primitives / Design System** | `<TODO: packages/ui/src or src/components/ui>` | Shared reusable components & tokens |
-| **App Views / Pages** | `<TODO: apps/web/src/app or src/pages>` | Route entrypoints & screen composition |
-| **API / Controllers / Adapters** | `<TODO: apps/api/src/http or src/api>` | Inbound HTTP/RPC handlers & validation |
-| **Domain & Use Cases** | `<TODO: apps/api/src/modules or src/domain>` | Core business logic & ports |
-| **DB Schema & Migrations** | `<TODO: packages/db/src or prisma/ or drizzle/>` | Schemas, migrations, and seed scripts |
-| **Integration & E2E Tests** | `<TODO: tests/ or apps/*/tests>` | Test suites outside unit co-location |
+| **UI Primitives / Design System** | `src/components/ui/` | `Button`, `Container`, `SmartLink`, `TechBadge`, `mascot/` |
+| **App Views / Pages** | `src/app/` (routes) + `src/features/<feature>/components/` | `page.tsx` composes feature sections; layout chrome in `src/components/layout/` |
+| **API / Controllers / Adapters** | `src/features/<feature>/**/actions/*.action.ts` | Server Actions only |
+| **Domain & Use Cases** | N/A | No separate domain layer; schemas in `**/schemas/`, infra in `src/services/` |
+| **DB Schema & Migrations** | N/A | No database |
+| **Integration & E2E Tests** | N/A | No tests present |
 
 ## Path Aliases
-*(Mirror `tsconfig.json` / `pyproject.toml` aliases so imports never break)*
-- `@/*` -> `<TODO: ./src/*>`
-- `@ui/*` -> `<TODO: ./packages/ui/src/*>`
-- `@db/*` -> `<TODO: ./packages/db/src/*>`
+- `@/*` -> `./src/*`
+- `@public/*` -> `./public/*`
 
 ## Key Installed Libraries
-- **Validation:** `<TODO: zod | valibot | pydantic>`
-- **Auth:** `<TODO: Better Auth | Auth.js | Supabase Auth | JWT>`
-- **State / Data Fetching:** `<TODO: TanStack Query | Zustand | Server Actions>`
-- **Other Core Packages:** `<TODO: list only key installed dependencies>`
+- **Validation:** `zod` ^4 (+ `react-hook-form`, `@hookform/resolvers`)
+- **Auth:** None
+- **State / Data Fetching:** React `useState`; Server Actions
+- **Other Core Packages:** `resend` (email), `framer-motion`, `@iconify/react`, `@iconify-react/pixel`

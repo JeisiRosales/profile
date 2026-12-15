@@ -10,5 +10,11 @@
 
 ## [Unreleased]
 
+### Added
+- Bilingual `es` / `en` internationalization via zero-dependency `src/i18n/` dictionaries, Edge SSR `jr_locale` cookie / `Accept-Language` resolution, and unified `NavBar` `ES / EN` switcher (`.agents/work/2026-12-15/i18n-es-en/`, `ADR-001`).
+
+### Changed
+- Localized `RootLayout`, `not-found.tsx`, layout chrome, home/project sections, `.data.ts` selectors, and `ContactForm` / `submitContactAction` using typed dictionaries and locale-agnostic validation/error codes (`.agents/work/2026-12-15/i18n-es-en/`).
+
 ### Schema & Architecture
 - Initialized `.agents/context/` baseline and installed `agents-kit`.

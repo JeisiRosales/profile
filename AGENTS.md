@@ -2,10 +2,10 @@
 # Project Agent Router
 
 ## Project Commands
-- **Dev:** `<TODO: npm run dev>`
-- **Typecheck:** `<TODO: npm run typecheck>`
-- **Lint:** `<TODO: npm run lint>`
-- **Test:** `<TODO: npm test>`
+- **Dev:** `npm run dev`
+- **Typecheck:** `None configured` (no `typecheck` script; `tsconfig.json` is `strict`)
+- **Lint:** `npm run lint`
+- **Test:** `None configured`
 
 ## Language Rules
 - **System, code, and artifacts** (`.agents/work/*`, `.agents/context/*`, handoffs): Write strictly in **English**.

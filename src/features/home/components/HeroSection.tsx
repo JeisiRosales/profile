@@ -4,30 +4,40 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Icon } from "@iconify/react";
-import background from "@public/assets/hero/bg-hero.webp"
+import background from "@public/assets/hero/bg-hero.webp";
 import { SOCIALS } from "@/data/social.data";
 import { Button } from "@/components/ui/Button";
 import { SvgMascot } from "@/components/ui/mascot/SvgMascot";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
-const FULL_TEXT = "Jeisi Rosales, Desarrollador Full-Stack";
 const CHAR_DELAY_MS = 40;
 
 export function HeroSection() {
+    const { t } = useLanguage();
+    const fullText = t.hero.typewriterText;
+
     const [visibleCount, setVisibleCount] = useState(0);
-    const [isComplete, setIsComplete] = useState(false);
+    const [hasCompletedEntrance, setHasCompletedEntrance] = useState(false);
+
+    const isComplete = hasCompletedEntrance || visibleCount >= fullText.length;
+    const effectiveVisibleCount = hasCompletedEntrance
+        ? fullText.length
+        : Math.min(visibleCount, fullText.length);
 
     useEffect(() => {
-        if (visibleCount >= FULL_TEXT.length) {
-            setIsComplete(true);
-            return;
-        }
+        if (hasCompletedEntrance) return;
 
-        const timer = setTimeout(() => {
-            setVisibleCount((prev) => prev + 1);
+        const timer = window.setTimeout(() => {
+            if (visibleCount + 1 >= fullText.length) {
+                setVisibleCount(fullText.length);
+                setHasCompletedEntrance(true);
+            } else {
+                setVisibleCount((prev) => prev + 1);
+            }
         }, CHAR_DELAY_MS);
 
-        return () => clearTimeout(timer);
-    }, [visibleCount]);
+        return () => window.clearTimeout(timer);
+    }, [hasCompletedEntrance, visibleCount, fullText.length]);
 
     function renderTypewriterText() {
         const chars: React.ReactNode[] = [];
@@ -42,28 +52,28 @@ export function HeroSection() {
         );
 
         // Si no hay caracteres visibles aún, cursor al inicio
-        if (visibleCount === 0) {
+        if (effectiveVisibleCount === 0) {
             chars.push(cursor);
         }
 
-        for (let i = 0; i < FULL_TEXT.length; i++) {
-            // Insertar <br> después de "WEB " (posición 14 = inicio de "DE")
+        for (let i = 0; i < fullText.length; i++) {
+            // Both ES and EN headlines share the 14-character "Jeisi Rosales," prefix.
             if (i === 14) {
                 chars.push(<br key="br" className="hidden md:block" />);
             }
 
-            const isVisible = i < visibleCount;
+            const isVisible = i < effectiveVisibleCount;
             chars.push(
                 <span
                     key={i}
                     style={{ opacity: isVisible ? 1 : 0 }}
                 >
-                    {FULL_TEXT[i]}
+                    {fullText[i]}
                 </span>
             );
 
             // Cursor justo después del último carácter escrito
-            if (i === visibleCount - 1) {
+            if (i === effectiveVisibleCount - 1) {
                 chars.push(cursor);
             }
         }
@@ -82,7 +92,7 @@ export function HeroSection() {
             {/* IMAGEN DE FONDO */}
             <Image
                 src={background}
-                alt="Textura de fondo retro tech"
+                alt={t.hero.bgAlt}
                 fill
                 sizes="100vw"
                 className="object-top object-cover z-[-1] opacity-90"
@@ -99,7 +109,7 @@ export function HeroSection() {
                     {/* Textos y Mascota */}
                     <div className="flex flex-col max-w-4xl">
                         <h1 className="sr-only">
-                            Desarrollador Full-Stack - LATAM - Venezuela
+                            {t.hero.srTitle}
                         </h1>
 
                         <div
@@ -114,7 +124,7 @@ export function HeroSection() {
                             className={`text-lead text-primary/80 mb-10 max-w-xl leading-relaxed ${revealBase}
                     ${isComplete ? revealVisible : revealHidden}`}
                         >
-                            Construyo soluciones tecnológicas integrales. Aquí reúno los proyectos donde transformo ideas complejas en código limpio, arquitecturas sólidas y experiencias rápidas.
+                            {t.hero.lead}
                         </p>
                     </div>
 
@@ -123,14 +133,15 @@ export function HeroSection() {
 
                         {/* CTA — aparece segundo (delay 150ms) */}
                         <div
-                            className={`flex items-center ${revealBase} [transition-delay:150ms]
+                            className={`flex items-center shrink-0 ${revealBase} [transition-delay:150ms]
                     ${isComplete ? revealVisible : revealHidden}`}
                         >
                             <SmartLink href="#contacto">
                                 <Button
                                     variant="solid"
                                     size="md"
-                                    label="CONTACTAR"
+                                    className="whitespace-nowrap"
+                                    label={t.hero.cta}
                                 />
                             </SmartLink>
                         </div>
@@ -144,6 +155,7 @@ export function HeroSection() {
                                 href={SOCIALS[0].url!}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label={t.hero.githubAriaLabel}
                                 className="flex items-center gap-2 sm:gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
                             >
                                 <span>[</span>
@@ -155,6 +167,7 @@ export function HeroSection() {
                                 href={SOCIALS[1].url!}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label={t.hero.linkedinAriaLabel}
                                 className="flex items-center gap-2 sm:gap-4 hover:text-accent transition-colors active:scale-95 [-webkit-tap-highlight-color:transparent]"
                             >
                                 <span>[</span>
@@ -173,7 +186,7 @@ export function HeroSection() {
                                     action="walk"
                                     accessory="cap"
                                     size={55}
-                                    message="Hola! Soy JC"
+                                    message={t.hero.mascotMessage}
                                 />
                             </div>
                         </div>

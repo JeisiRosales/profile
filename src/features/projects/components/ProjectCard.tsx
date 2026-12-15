@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { Project } from "../data/projects.data";
 import { TechBadge } from "@/components/ui/TechBadge";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 /** Must match the `scroll-my-20` class (5rem) on the card. */
 const SCROLL_MARGIN_PX = 80;
@@ -17,19 +18,18 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
+    const { t } = useLanguage();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const detailsId = useId();
     const articleRef = useRef<HTMLElement>(null);
-    const isFirstRender = useRef(true);
+    const prevExpandedRef = useRef(isExpanded);
 
     // After the accordion swap finishes (animation is 250ms), re-center this card
-    // so a short card does not end up off-screen when a taller one collapsed above it.
+    // only on a false -> true transition so initial/Strict-Mode mounts never steal scroll.
     useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
-        }
-        if (!isExpanded) return;
+        const wasExpanded = prevExpandedRef.current;
+        prevExpandedRef.current = isExpanded;
+        if (!isExpanded || wasExpanded) return;
 
         const timer = window.setTimeout(() => {
             const el = articleRef.current;
@@ -119,7 +119,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
 
                             <div className="flex flex-col gap-2">
                                 <span className="text-tech-3 text-primary/70 uppercase">
-                                    STACK_TECNOLÓGICO
+                                    {t.projects.stackHeading}
                                 </span>
                                 <div className="flex flex-wrap items-center gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-2 max-w-full">
                                     {project.fullStack.map((techKey) => (
@@ -136,7 +136,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                 <div className="flex items-center justify-center w-full h-full">
                                     <Image
                                         src={images[currentImageIndex]}
-                                        alt={`${project.title} - captura ${currentImageIndex + 1}`}
+                                        alt={`${project.title} - ${t.projects.screenshotWord} ${currentImageIndex + 1}`}
                                         className="max-h-full max-w-full w-auto h-auto object-contain border border-primary/50"
                                         sizes="(max-width: 768px) 100vw, 1200px"
                                     />
@@ -147,7 +147,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                         <button
                                             type="button"
                                             onClick={handlePrevImage}
-                                            aria-label="Imagen anterior"
+                                            aria-label={t.projects.prevImageAriaLabel}
                                             className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center border border-primary/50 bg-background/90 text-primary hover:bg-primary hover:text-background transition-colors cursor-pointer"
                                         >
                                             <Icon icon="lucide:chevron-left" className="w-5 h-5" />
@@ -155,7 +155,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                         <button
                                             type="button"
                                             onClick={handleNextImage}
-                                            aria-label="Siguiente imagen"
+                                            aria-label={t.projects.nextImageAriaLabel}
                                             className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center border border-primary/50 bg-background/90 text-primary hover:bg-primary hover:text-background transition-colors cursor-pointer"
                                         >
                                             <Icon icon="lucide:chevron-right" className="w-5 h-5" />
@@ -167,7 +167,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                                     key={idx}
                                                     type="button"
                                                     onClick={() => setCurrentImageIndex(idx)}
-                                                    aria-label={`Ir a imagen ${idx + 1}`}
+                                                    aria-label={`${t.projects.goToImageAriaPrefix} ${idx + 1}`}
                                                     aria-current={
                                                         idx === currentImageIndex ? "true" : undefined
                                                     }
@@ -188,7 +188,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-primary/30 pt-6">
                                     <div className="flex flex-col gap-1">
                                         <span className="text-tech-3 text-primary/70 uppercase">
-                                            Reto
+                                            {t.projects.storyLabels.challenge}
                                         </span>
                                         <p className="text-sm text-primary/85 leading-relaxed">
                                             {project.story.challenge}
@@ -196,7 +196,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                     </div>
                                     <div className="flex flex-col gap-1">
                                         <span className="text-tech-3 text-primary/70 uppercase">
-                                            Satisfacción
+                                            {t.projects.storyLabels.satisfaction}
                                         </span>
                                         <p className="text-sm text-primary/85 leading-relaxed">
                                             {project.story.satisfaction}
@@ -204,7 +204,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                                     </div>
                                     <div className="flex flex-col gap-1">
                                         <span className="text-tech-3 text-primary/70 uppercase">
-                                            Aprendizajes
+                                            {t.projects.storyLabels.lessonsLearned}
                                         </span>
                                         <p className="text-sm text-primary/85 leading-relaxed">
                                             {project.story.lessonsLearned}
@@ -226,7 +226,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                         className="inline-flex items-center gap-2 px-3 py-1.5 border border-primary/50 text-primary hover:bg-accent transition-colors"
                     >
                         <Icon icon="lucide:github" className="w-4 h-4" />
-                        <span>Ver repo</span>
+                        <span>{t.projects.viewRepo}</span>
                     </a>
                 )}
                 {showLiveUrl && (
@@ -237,7 +237,7 @@ export function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps)
                         className="inline-flex items-center gap-2 px-3 py-1.5 border border-primary/50 text-primary hover:bg-accent transition-colors"
                     >
                         <Icon icon="lucide:external-link" className="w-4 h-4" />
-                        <span>Ver en línea</span>
+                        <span>{t.projects.viewLive}</span>
                     </a>
                 )}
             </div>

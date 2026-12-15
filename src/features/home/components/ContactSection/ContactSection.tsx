@@ -1,13 +1,18 @@
+"use client";
+
 import { Container } from "@/components/ui/Container";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { ContactForm } from "./ContactForm";
 
 export function ContactSection() {
+    const { t } = useLanguage();
+
     return (
         <section id="contacto" className="w-full bg-background border-t border-primary/50">
             <Container>
 
                 <h2 className="text-h3 text-primary uppercase tracking-widest">
-                    [ SOLICITAR_CONEXIÓN ]
+                    {t.contact.title}
                 </h2>
 
                 <div className="flex flex-col my-12">
@@ -16,7 +21,7 @@ export function ContactSection() {
 
                 <div className="flex flex-col w-full">
                     <h3 className="text-lead font-semibold text-primary mb-6 uppercase">
-                        ENCUÉNTRAME EN
+                        {t.contact.findMeOn}
                     </h3>
 
                     <ul className="flex flex-col border-b border-primary/30 divide-y divide-primary/30">
