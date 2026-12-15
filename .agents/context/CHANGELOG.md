@@ -15,6 +15,7 @@
 
 ### Changed
 - Localized `RootLayout`, `not-found.tsx`, layout chrome, home/project sections, `.data.ts` selectors, and `ContactForm` / `submitContactAction` using typed dictionaries and locale-agnostic validation/error codes (`.agents/work/2026-12-15/i18n-es-en/`).
+- Replaced static images with right-sized WebP assets, dedicated favicons / apple-touch icon / 1200x630 `og-image.jpg`, updated metadata / JSON-LD / imports, and removed superseded originals (−87.5% `public/assets` weight) (`.agents/work/2026-12-15/image-optimization/`).
 
 ### Schema & Architecture
 - Initialized `.agents/context/` baseline and installed `agents-kit`.

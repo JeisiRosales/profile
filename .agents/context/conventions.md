@@ -32,4 +32,5 @@
 ## Observed Code Style
 - 4-space indentation, double quotes, semicolons; bilingual `es` / `en` user-facing copy via `src/i18n/dictionaries.ts` and `get*(locale)` data selectors, comments mixed Spanish/English.
 - Recent commits follow Conventional Commits (`feat:`, `fix:`, `refactor:`).
+- Static imagery lives under `public/assets/` as WebP: project galleries ≤1600px wide (q≈78), nav/footer logos 96px, client logos ≤360px, About 768×768; metadata assets live in `public/assets/logos/` (`favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `og-image.jpg` 1200×630).
 - Lint: ESLint 9 with `eslint-config-next` (core-web-vitals + typescript).

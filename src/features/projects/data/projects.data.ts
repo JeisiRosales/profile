@@ -1,17 +1,17 @@
 import type { StaticImageData } from "next/image";
 import type { TechKey } from "@/data/tech.data";
 import type { Locale } from "@/i18n/config";
-import kairosImg1 from "@public/assets/projects/kairos/{0A3152B3-C66A-46A7-BDF5-00186C74F949}.png";
-import kairosImg2 from "@public/assets/projects/kairos/{278A761B-D1E3-4A03-ABE5-E81C6423FA55}.png";
-import kairosImg3 from "@public/assets/projects/kairos/{3308926E-2B43-4871-81D9-DA5243893634}.png";
-import kairosImg4 from "@public/assets/projects/kairos/{49E58F25-7095-4896-B3DF-A39B20C1B149}.png";
-import kairosImg5 from "@public/assets/projects/kairos/{AA410FE7-4092-40E6-AF4D-24C55172F0CE}.png";
-import kairosImg6 from "@public/assets/projects/kairos/{CAFCECFE-89CC-4E54-9751-1AB7D1DCD0C1}.png";
-import quintaEsenciaImg1 from "@public/assets/projects/quinta-esencia/{BAAC29AA-0CAE-479D-8D9A-8D357A3CA28F}.png";
-import quintaEsenciaImg2 from "@public/assets/projects/quinta-esencia/{14F93EF5-DEF3-4885-A30B-D3202B6FDC36}.png";
-import quintaEsenciaImg3 from "@public/assets/projects/quinta-esencia/{B07A02C5-0B35-4382-83AA-D9EBF21A4FEB}.png";
-import quintaEsenciaImg4 from "@public/assets/projects/quinta-esencia/{BE49FB0D-6C00-468B-87CA-1533E720DAB8}.png";
-import quintaEsenciaImg5 from "@public/assets/projects/quinta-esencia/{CA605838-D60F-4CCA-B4B4-E7E230E1039F}.png";
+import kairosImg1 from "@public/assets/projects/kairos/kairos-01.webp";
+import kairosImg2 from "@public/assets/projects/kairos/kairos-02.webp";
+import kairosImg3 from "@public/assets/projects/kairos/kairos-03.webp";
+import kairosImg4 from "@public/assets/projects/kairos/kairos-04.webp";
+import kairosImg5 from "@public/assets/projects/kairos/kairos-05.webp";
+import kairosImg6 from "@public/assets/projects/kairos/kairos-06.webp";
+import quintaEsenciaImg1 from "@public/assets/projects/quinta-esencia/quinta-esencia-01.webp";
+import quintaEsenciaImg2 from "@public/assets/projects/quinta-esencia/quinta-esencia-02.webp";
+import quintaEsenciaImg3 from "@public/assets/projects/quinta-esencia/quinta-esencia-03.webp";
+import quintaEsenciaImg4 from "@public/assets/projects/quinta-esencia/quinta-esencia-04.webp";
+import quintaEsenciaImg5 from "@public/assets/projects/quinta-esencia/quinta-esencia-05.webp";
 
 export type ProjectCategory = "Tiendas Oline" | "Custom" | "Web";
 

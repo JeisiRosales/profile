@@ -3,7 +3,7 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { TechBadge } from "@/components/ui/TechBadge";
-import profilePicture from "@public/assets/about/about.jpeg";
+import profilePicture from "@public/assets/about/about.webp";
 import { getInfraData } from "../data/infra.data";
 import { useLanguage } from "@/i18n/LanguageProvider";
 

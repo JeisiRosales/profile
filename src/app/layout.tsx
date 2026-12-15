@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Jeisi Rosales Portfolio",
       images: [
         {
-          url: "/assets/logos/pixel-icon.png",
+          url: "/assets/logos/og-image.jpg",
           width: 1200,
           height: 630,
           alt: meta.ogImageAlt,
@@ -58,12 +58,15 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: meta.twitterTitle,
       description: meta.description,
-      images: ["/assets/logos/pixel-icon.png"],
+      images: ["/assets/logos/og-image.jpg"],
     },
 
     icons: {
-      icon: "/assets/logos/pixel-icon.png",
-      apple: "/assets/logos/pixel-icon.png",
+      icon: [
+        { url: "/assets/logos/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/assets/logos/favicon-48.png", sizes: "48x48", type: "image/png" },
+      ],
+      apple: { url: "/assets/logos/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     },
   };
 }
@@ -81,7 +84,7 @@ export default async function RootLayout({
     "@type": "Person",
     name: "Jeisi Rosales",
     url: "https://profile.jeisi.workers.dev/",
-    image: "https://profile.jeisi.workers.dev/assets/logos/pixel-icon.png",
+    image: "https://profile.jeisi.workers.dev/assets/logos/og-image.jpg",
     jobTitle: meta.jobTitle,
     description: meta.schemaDescription,
     address: {
