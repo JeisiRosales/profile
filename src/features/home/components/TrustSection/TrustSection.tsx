@@ -27,7 +27,7 @@ export function TrustSection() {
                     <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-primary">
 
                         {/* COL 1: Contador */}
-                        <div className={`flex flex-col items-end justify-end p-6 md:p-8 text-right bg-cream ${boxMinHeight}`}>
+                        <div className={`flex flex-col items-end justify-end p-6 md:p-8 text-right ${boxMinHeight}`}>
                             <span className="text-display text-primary leading-none">
                                 +<AnimatedCounter value={TRUST_METRICS.totalProjects} />
                             </span>
@@ -40,7 +40,7 @@ export function TrustSection() {
                         </div>
 
                         {/* COL 2: Marquee Horizontal */}
-                        <div className={`flex flex-col justify-between p-6 bg-cream overflow-hidden ${boxMinHeight}`}>
+                        <div className={`flex flex-col justify-between p-6 overflow-hidden ${boxMinHeight}`}>
                             <span className="text-h3 uppercase text-left">
                                 ELLOS CONFÍAN
                             </span>

@@ -4,7 +4,7 @@ description: >
   Client-side UI specialist. Builds accessible, responsive interfaces and
   components in Express or Contract mode using existing design tokens and
   primitives under ux-principles and ponytail guardrails.
-model: gemini-4-hydrogen
+model: claude-sonnet-5-5
 ---
 
 # Frontend — UI Components, Views & Client State

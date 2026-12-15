@@ -32,17 +32,17 @@ export function HeroSection() {
     function renderTypewriterText() {
         const chars: React.ReactNode[] = [];
 
-        const cursor = !isComplete ? (
+        const cursor = (
             <span
                 key="cursor"
-                className="inline-block w-[3px] h-[0.85em] bg-accent align-middle ml-[1px]"
-                style={{ animation: "blink-caret 0.7s step-end infinite" }}
+                className="inline-block w-[6px] h-[0.85em] bg-accent align-baseline translate-y-[0.1em] ml-[4px]"
+                style={{ animation: "blink-caret 0.8s step-end infinite" }}
                 aria-hidden="true"
             />
-        ) : null;
+        );
 
         // Si no hay caracteres visibles aún, cursor al inicio
-        if (visibleCount === 0 && cursor) {
+        if (visibleCount === 0) {
             chars.push(cursor);
         }
 
@@ -63,7 +63,7 @@ export function HeroSection() {
             );
 
             // Cursor justo después del último carácter escrito
-            if (i === visibleCount - 1 && cursor) {
+            if (i === visibleCount - 1) {
                 chars.push(cursor);
             }
         }

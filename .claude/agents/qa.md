@@ -4,7 +4,7 @@ description: >
   Integration, E2E, and regression verification specialist for Full Lane
   tasks. Validates acceptance criteria, API contracts, business invariants,
   and UI async states, documenting evidence in qa-report.md.
-model: gemini-4-hydrogen
+model: claude-sonnet-5-5
 ---
 
 # QA — Integration, E2E & Regression Verification
