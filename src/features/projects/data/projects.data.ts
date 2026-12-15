@@ -230,6 +230,64 @@ const PROJECT_RECORDS: ProjectRecord[] = [
             },
         },
     },
+    {
+        id: "savetrack-pro",
+        slug: "savetrack-pro",
+        category: "Web",
+        mainStack: ["react", "nestjs", "tailwind"],
+        fullStack: [
+            "react",
+            "typescript",
+            "tailwind",
+            "vercel",
+            "figma",
+            "gemini",
+            "supabase",
+            "antigravity",
+            "auth"
+        ],
+        deploymentDate: "2026-01-10",
+        liveUrl: "https://savetrackpro.vercel.app/",
+        githubUrl: "https://github.com/JeisiRosales/SaveTrack-Pro",
+        copy: {
+            es: {
+                title: "SaveTrack Pro",
+                description:
+                    "Primera aplicación full-stack enfocada en el control de finanzas personales, con gestión de ingresos, gastos fijos y gastos variables. Construida con React, NestJS y PostgreSQL en Supabase, incluyendo autenticación y autorización por correo electrónico mediante Supabase Auth.",
+                highlights: [
+                    "Control de Finanzas Personales",
+                    "Ingresos, Gastos Fijos y Variables",
+                    "Auth por Correo con Supabase",
+                ],
+                story: {
+                    challenge:
+                        "Entender de forma integral cómo funciona el desarrollo de una aplicación end-to-end y cómo estructurarla desde cero.",
+                    satisfaction:
+                        "Ver materializada una solución real y funcional para resolver un problema propio de organización financiera.",
+                    lessonsLearned:
+                        "Aprendí la importancia de documentar, planificar con claridad antes de escribir código y escribir bases mantenibles a largo plazo, tras enfrentar dificultades al modificar el proyecto después de construirlo.",
+                },
+            },
+            en: {
+                title: "SaveTrack Pro",
+                description:
+                    "First full-stack application built for personal finance tracking, managing income, fixed expenses, and variable expenses. Built with React, NestJS, and PostgreSQL on Supabase, complete with email authentication and authorization via Supabase Auth.",
+                highlights: [
+                    "Personal Finance Tracking",
+                    "Income, Fixed & Variable Expenses",
+                    "Supabase Email Auth",
+                ],
+                story: {
+                    challenge:
+                        "Understanding end-to-end how a full application works and how to piece everything together from scratch.",
+                    satisfaction:
+                        "Building a working solution to solve a real personal problem with tracking finances.",
+                    lessonsLearned:
+                        "Learned to document, define a clear plan before coding, and write maintainable code over time after running into friction when modifying the app later on.",
+                },
+            },
+        },
+    }
 ];
 
 export function getProjects(locale: Locale): Project[] {

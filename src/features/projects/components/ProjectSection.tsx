@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@iconify/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -66,10 +67,18 @@ export function ProjectsSection() {
                     <div className="mt-8 flex justify-center">
                         <Button
                             type="button"
-                            variant="outline"
+                            variant="ghost"
                             size="md"
                             aria-expanded={showAll}
                             onClick={() => setShowAll((prev) => !prev)}
+                            className="!text-cream hover:!text-accent"
+                            icon={
+                                <Icon
+                                    icon="ph:caret-down-bold"
+                                    className={`w-4 h-4 transition-transform duration-150 ${showAll ? "rotate-180" : ""}`}
+                                    aria-hidden="true"
+                                />
+                            }
                         >
                             {showAll ? t.projects.showLess : t.projects.showMore}
                         </Button>
