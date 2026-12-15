@@ -13,7 +13,7 @@ export function Footer() {
         <footer className="bg-secundary text-cream pt-20 pb-10 px-6 md:px-12 overflow-hidden border-t border-primary/50">
             <div className="max-w-[1400px] mx-auto flex flex-col gap-12">
                 <div className="w-full">
-                    <h2 className="text-display leading-none tracking-tighter uppercase text-background/30 select-none text-center">
+                    <h2 className="text-display leading-none tracking-tighter uppercase text-background/30 select-none text-center pr-[0.05em]">
                         JEISI ROSALES
                     </h2>
                 </div>

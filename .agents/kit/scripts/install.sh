@@ -240,6 +240,17 @@ else
   echo "    [INFO] Skipped adapter sync (--no-adapters)."
 fi
 
+if [ "$NO_ADAPTERS" = false ] && [ -f "$TARGET_DIR/.agents/.provider" ]; then
+  EFFECTIVE_PROVIDER="$(tr -d '[:space:]' < "$TARGET_DIR/.agents/.provider")"
+  if [ "$EFFECTIVE_PROVIDER" = "antigravity" ]; then
+    if [ "$HAS_CODE" = true ]; then
+      NEXT_STEP="Run /bootstrap-context in your assistant to scan the repo and populate .agents/context/."
+    else
+      NEXT_STEP="Start with orchestrator in your assistant to define your stack/domain and initialize .agents/context/."
+    fi
+  fi
+fi
+
 echo "==> [6/6] Finalizing setup..."
 if [ "$READONLY_KIT" = true ]; then
   chmod -R a-w "$TARGET_DIR/.agents/kit"

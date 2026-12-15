@@ -3,36 +3,35 @@
 > Single source of truth for technologies and physical paths in this repository. Agents must resolve all file creation and imports against this map.
 
 ## Core Technologies
-- **Repository Shape:** Single-repo
-- **Language & Runtime:** TypeScript 5 with Node.js and strict compiler settings
-- **Package Manager:** npm (`package-lock.json`)
-- **Frontend Framework:** Next.js 16 App Router with React 19
-- **Styling & UI System:** Tailwind CSS 4 plus custom CSS theme utilities
-- **Backend / Server Logic:** Next.js Server Actions and a Resend-backed mail integration
-- **Database & ORM:** None configured
-- **Testing Runner:** None configured
+- **Repository Shape:** `<TODO: Single-repo | Monorepo (Turborepo / pnpm workspaces)>`
+- **Language & Runtime:** `<TODO: TypeScript / Node.js 22 | Python 3.12 | Go>`
+- **Package Manager:** `<TODO: pnpm | npm | bun | uv>`
+- **Frontend Framework:** `<TODO: Next.js | React + Vite | Astro | None>`
+- **Styling & UI System:** `<TODO: Tailwind CSS + shadcn/ui | CSS Modules>`
+- **Backend Framework:** `<TODO: NestJS | Fastify | Hono | Next.js Route Handlers | FastAPI>`
+- **Database & ORM:** `<TODO: PostgreSQL + Drizzle | Prisma | Supabase>`
+- **Testing Runner:** `<TODO: Vitest | Jest | Playwright | Pytest>`
 
 ## Dynamic Project Paths
 *(Use these exact paths when generating modules, migrations, components, or tests)*
 
 | Logical Role | Target Path in Repo | Notes |
 | :--- | :--- | :--- |
-| **UI Primitives / Design System** | `src/components/ui/` | Shared layout, controls, link, badge, and mascot components |
-| **App Views / Pages** | `src/app/` | App Router layouts and route entrypoints |
-| **API / Controllers / Adapters** | `src/features/home/components/ContactSection/actions/` and `src/services/` | Server Action plus Resend infrastructure adapter |
-| **Domain & Use Cases** | `src/features/` | Feature components, static feature data, validation, and contact use-case action |
-| **DB Schema & Migrations** | `N/A` | No schema or migration files are present |
-| **Integration & E2E Tests** | `N/A` | No test directory or test runner is configured |
+| **UI Primitives / Design System** | `<TODO: packages/ui/src or src/components/ui>` | Shared reusable components & tokens |
+| **App Views / Pages** | `<TODO: apps/web/src/app or src/pages>` | Route entrypoints & screen composition |
+| **API / Controllers / Adapters** | `<TODO: apps/api/src/http or src/api>` | Inbound HTTP/RPC handlers & validation |
+| **Domain & Use Cases** | `<TODO: apps/api/src/modules or src/domain>` | Core business logic & ports |
+| **DB Schema & Migrations** | `<TODO: packages/db/src or prisma/ or drizzle/>` | Schemas, migrations, and seed scripts |
+| **Integration & E2E Tests** | `<TODO: tests/ or apps/*/tests>` | Test suites outside unit co-location |
 
 ## Path Aliases
 *(Mirror `tsconfig.json` / `pyproject.toml` aliases so imports never break)*
-- `@/*` -> `./src/*`
-- `@public/*` -> `./public/*`
-- `@ui/*` -> Not configured
-- `@db/*` -> Not configured
+- `@/*` -> `<TODO: ./src/*>`
+- `@ui/*` -> `<TODO: ./packages/ui/src/*>`
+- `@db/*` -> `<TODO: ./packages/db/src/*>`
 
 ## Key Installed Libraries
-- **Validation:** Zod 4 with React Hook Form and `@hookform/resolvers`
-- **Auth:** None
-- **State / Data Fetching:** React state; Next.js Server Actions
-- **Other Core Packages:** Framer Motion 13, Iconify React, Resend, OpenNext Cloudflare, Wrangler
+- **Validation:** `<TODO: zod | valibot | pydantic>`
+- **Auth:** `<TODO: Better Auth | Auth.js | Supabase Auth | JWT>`
+- **State / Data Fetching:** `<TODO: TanStack Query | Zustand | Server Actions>`
+- **Other Core Packages:** `<TODO: list only key installed dependencies>`

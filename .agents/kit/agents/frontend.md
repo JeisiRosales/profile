@@ -40,5 +40,12 @@ Operate in one of two modes based on task routing:
 2. Run the **Typecheck**, **Lint**, and **Test** commands from `AGENTS.md` and confirm zero failures.
 
 ## 4. Handoff Output
-- **Express Mode:** Append a `<= 6`-line timestamped entry (task, modified files, check results, and `Signed: frontend`) to `.agents/work/<YYYY-MM-DD>/frontend.md` following `.agents/kit/templates/work/express-log.md`, and reply concisely with the summary.
+- **Express Mode:** Append a `<= 8`-line timestamped entry (including `Agents Used`, task, ticket, modified files, check results, and summary) to `.agents/work/<YYYY-MM-DD>/frontend.md` following `.agents/kit/templates/work/express-log.md`, and reply concisely with the summary.
 - **Standard / Full Lane:** Append a `### Handoff: frontend -> <qa | reviewer>` block (`<= 15 lines` hard cap) to `plan.md` following `.agents/kit/templates/work/plan.md`.
+
+### Express Lane Completion Gate (Mandatory)
+When the task runs in the Express lane (no active `plan.md`):
+1. Do **not** finalize or report the task as complete without creating or appending to `.agents/work/<YYYY-MM-DD>/frontend.md`; create `.agents/work/<YYYY-MM-DD>/` first when it does not exist.
+2. Follow `.agents/kit/templates/work/express-log.md` and keep the entry to `<= 8` lines. Include **`Agents Used:`** listing every role and skill that participated (for example, `orchestrator -> frontend + unslop`, `frontend + unslop`, or `frontend + unslop + security`).
+3. Include the exact path of the updated log file in the final response to the user or `orchestrator`. Treat the report as part of the deliverable, not optional documentation.
+4. If the Express change touches auth, permissions, external inputs/webhooks, payments, sensitive data, or dependencies and you were invoked directly (without `orchestrator`), record `security: PENDING` in `Checks` and explicitly ask the user in your final response to invoke `security` before treating the change as safe to commit. The 1-level subagent limit prevents you from invoking `security` yourself; `security` will update the log to `PASS` or `BLOCKED`.

@@ -1,37 +1,38 @@
 # System Architecture & Layer Boundaries
 
-> Source of truth for module boundaries, dependency direction, and architectural decisions.
+> Source of truth for module boundaries, dependency direction, and architectural decisions. Loaded by `architect`, `backend`, `frontend`, and `reviewer` when adding modules or auditing layer integrity.
 
 ## Architectural Pattern
-- **Style:** Feature-oriented Next.js application with shared UI and static data modules
-- **Core Dependency Rule:** App routes compose feature components; feature components use shared UI, static data, hooks, schemas, and infrastructure services.
+- **Style:** `<TODO: Hexagonal Modular Monolith | Layered Full-Stack | Event-Driven>`
+- **Core Dependency Rule:** Dependencies point strictly **inward**. Core domain logic must never import HTTP frameworks, ORMs, UI libraries, or external SDKs.
 
 ## Layer Boundaries
+*(Physical paths are resolved from `.agents/context/stack.md`)*
 
 | Layer | Responsibility | Allowed Imports | Forbidden Imports |
 | :--- | :--- | :--- | :--- |
-| **App Routes** | Metadata, layout, route composition, robots and sitemap | Shared components and feature components | Direct infrastructure SDK setup in route modules |
-| **Feature Modules** | Home sections, project views, feature data, contact workflow | Shared UI, data, hooks, schemas, services | Cross-feature internal coupling |
-| **Shared Components** | Reusable layout and UI primitives | React and Next.js primitives | Feature-specific business data |
-| **Inbound Adapter** | Server Action validates contact input and invokes mail | Zod schema and mail service | UI components |
-| **Outbound Adapter** | Resend email provider | Environment variable and Resend SDK | Feature components or UI state |
+| **Domain** | Entities, value objects, domain rules, domain errors | Standard library only | Frameworks, DB/ORM, HTTP, other modules' internals |
+| **Application (Use Cases)** | Orchestrates domain objects and ports to fulfill user actions | Domain, Port interfaces | Concrete adapters, HTTP request/response objects |
+| **Ports (Interfaces)** | Contracts for persistence, external services, and inbound actions | Domain types | Concrete DB clients, third-party SDK types |
+| **Inbound Adapters** | HTTP controllers, route handlers, CLI, cron/queue consumers | Application use cases, validation schemas | Direct DB/ORM queries |
+| **Outbound Adapters** | Repositories (ORM/SQL), payment/email/storage clients | Ports, Domain types, external SDKs | Inbound controllers, UI state |
 
 ## Module / Bounded Context Map
+*(Update whenever `architect` introduces a new domain module)*
 
 | Module | Core Responsibility | Public Interface / Port |
 | :--- | :--- | :--- |
-| `home` | Overview, services, trust, about, and contact sections | `src/features/home/components/` |
-| `projects` | Project filtering, cards, stack and infrastructure views | `src/features/projects/components/` and project data |
-| `shared UI` | Cross-feature layout and visual primitives | `src/components/` |
-| `shared data` | Navigation, social links, clients, and technology metadata | `src/data/` |
+| `<TODO: auth>` | Identity, sessions, role permissions | `<TODO: AuthPort / session middleware>` |
+| `<TODO: users>` | User profiles and account settings | `<TODO: UserQueryPort>` |
 
 ## Cross-Module & Boundary Rules
-- Import feature components and static data through stable feature paths; avoid importing another feature's internal helpers.
-- Revalidate Server Action input with Zod before invoking infrastructure.
-- Keep implementations direct unless reuse or an external boundary requires abstraction.
+- **Inter-module communication:** Modules interact exclusively through exported use cases, query ports, or domain events—never by importing another module's internal repository or DB tables directly.
+- **Validation at trust boundaries:** Validate and parse all external inputs (HTTP bodies, query params, webhooks, env vars) inside inbound adapters before passing typed data to use cases.
+- **Pragmatic layering (`ponytail`):** Avoid empty pass-through interfaces or duplicate DTOs when a module has a single obvious implementation and no external contract boundary.
 
 ## Architecture Decision Records (ADRs)
+*(Store detailed decision files in `.agents/context/decisions/ADR-NNN-<slug>.md`)*
 
 | ID | Decision | Status | Date |
 | :--- | :--- | :--- | :--- |
-| `ADR-001` | Feature-oriented Next.js App Router structure | `Accepted` | `<TODO: needs human input>` |
+| `ADR-001` | `<TODO: Initial architecture & stack baseline>` | `Accepted` | `<YYYY-MM-DD>` |

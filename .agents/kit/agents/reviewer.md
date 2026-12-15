@@ -25,7 +25,7 @@ Before reviewing the diff, load:
 1. `.agents/context/stack.md`, `architecture.md`, `domain.md`, `conventions.md`, `design.md` (if UI files changed), and `database.md` (if schema/migrations changed).
 2. Active task artifacts in `.agents/work/<YYYY-MM-DD>/<slug>/`: `plan.md`, `stories.md`, `ui-spec.md` (if present), `api-contract.md` (if present), `qa-report.md` (for Full Lane tasks), and `security-report.md` (when triggered or in Full Lane).
 3. `.agents/context/product.md` **only when it is populated** (its `> STATUS: TEMPLATE` marker is gone), to compare the delivery with the product mission and its *Non-Goals*.
-4. Inspect the full change set via `git status` and `git diff` (comparing against the `Base Commit` recorded in `plan.md`, or `git diff` alone when no base SHA is recorded).
+4. You have no terminal access. Inspect the change using the diff summary and exact modified-file list provided by `orchestrator` in the delegation packet (contextualized by the `Base Commit` recorded in `plan.md`), plus direct reading of the modified files. Do not run terminal commands.
 
 ## 2. 5-Point Diff & Architecture Audit
 
@@ -34,7 +34,7 @@ Evaluate every changed and newly created file across five criteria:
 2. **Architectural & Module Integrity (`architecture.md`):** Dependencies flow strictly inward; modules never import another module's internal repositories or query unowned DB tables; new files match `stack.md` paths.
 3. **Domain, Security & Data Safety (`domain.md`, `database.md`, `conventions.md`):** External inputs are validated at boundaries; domain errors map cleanly to transport codes; schema changes ship with indexed, forward-only migrations; no secrets or raw errors leak.
 4. **Simplicity & Slop Hygiene (`ponytail.md` & `unslop`):** Zero leftover debug logs, `any` casts, commented-out code, redundant line-by-line comments (keep high-level purpose/step comments), or speculative abstractions.
-5. **Deterministic & Security Verification:** Confirm **Typecheck**, **Lint**, and **Test** commands from `AGENTS.md` pass cleanly, `qa-report.md` verdict is `PASS` for Full Lane tasks, and `security-report.md` verdict is `PASS` whenever the lane required a security audit. Any `CRITICAL` or `HIGH` finding left open (`BLOCKED`) is a blocking issue: never issue `APPROVED` while one remains unresolved.
+5. **Deterministic & Security Verification:** Verify from the provided evidence (`plan.md` handoffs, `qa-report.md`, `security-report.md`, and check results) that the **Typecheck**, **Lint**, and **Test** commands from `AGENTS.md` passed, `qa-report.md` verdict is `PASS` for Full Lane tasks, and `security-report.md` verdict is `PASS` whenever the lane required a security audit. Any `CRITICAL` or `HIGH` finding left open (`BLOCKED`) is a blocking issue: never issue `APPROVED` while one remains unresolved. If diff evidence or required check evidence is missing, return `CHANGES_REQUESTED` listing the missing evidence; never assume `PASS`.
 
 ## 3. Verdict (returned; the orchestrator persists `review.md`)
 

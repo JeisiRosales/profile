@@ -1,43 +1,43 @@
 # Design System & Visual State
 
-> Source of truth for visual tokens, typography, and reusable UI primitives.
+> Source of truth for visual tokens, typography, and reusable UI primitives. `product-ux` and `frontend` must check this inventory before specifying or building new components.
 
 ## Visual State
-- **Status:** `ACTIVE`
-- **Figma Reference:** Figma appears in project metadata, but no primary repository file or URL is defined
-- **UI Package Path:** `src/components/ui/`
+- **Status:** `<GREENFIELD | ACTIVE | N/A (Backend-only)>` *(Switch to `ACTIVE` once baseline tokens or existing UI components are mapped)*
+- **Figma Reference:** `<TODO: None | URL to primary Figma file>`
+- **UI Package Path:** *(Resolved dynamically from `.agents/context/stack.md`)*
 
 ## Semantic Color Tokens
+*(Limit each screen to 1 primary accent color plus neutrals and semantic status colors)*
 
 | Token | Role | Value / CSS Variable |
 | :--- | :--- | :--- |
-| `surface` | Page and primary container background | `#E0C49F / --color-background` |
-| `surface-subtle` | Secondary panels and muted surfaces | `--color-cream` or primary/accent colors with opacity |
-| `border` | Hairline dividers and input borders | `--color-primary` at component-specific opacity |
-| `text-primary` | Headings and primary body copy | `#2E2910 / --color-primary` |
-| `text-muted` | Secondary copy | `--color-primary` at component-specific opacity |
-| `accent` | Primary CTA and active focus indicators | `#EB900C / --color-accent` |
-| `accent-foreground` | Text on accent surfaces | `#2E2910 / --color-primary` |
-| `destructive` | Validation and error states | Tailwind `red-500` |
-| `success` | Confirmation states | Green tint with primary text |
-| `secondary` | Secondary brand surfaces | `#394E27 / --color-secundary` |
-| `pink` | Photo frame surface | `#f6829e / --color-pink` |
+| `surface` | Page and primary container background | `<TODO: e.g. #FFFFFF / --background>` |
+| `surface-subtle` | Secondary panels, table headers, muted blocks | `<TODO: e.g. #F8FAFC / --muted>` |
+| `border` | Hairline dividers and input borders | `<TODO: e.g. #E2E8F0 / --border>` |
+| `text-primary` | Headings and primary body copy | `<TODO: e.g. #0F172A / --foreground>` |
+| `text-muted` | Captions, metadata, secondary labels | `<TODO: e.g. #64748B / --muted-foreground>` |
+| `accent` | Single primary CTA and active focus indicators | `<TODO: e.g. #2563EB / --primary>` |
+| `accent-foreground` | High-contrast text on `accent` surfaces | `<TODO: e.g. #FFFFFF / --primary-foreground>` |
+| `destructive` | Delete actions and validation/error states | `<TODO: e.g. #DC2626 / --destructive>` |
+| `success` | Confirmation badges and positive toast feedback | `<TODO: e.g. #16A34A / --success>` |
+| `warning` | Non-blocking alerts and pending indicators | `<TODO: e.g. #D97706 / --warning>` |
 
 ## Typography & Spatial Scale
-- **Primary Font:** Syne (`--font-syne`)
-- **Monospace Font:** JetBrains Mono (`--font-jetbrains`)
-- **Spacing Rhythm:** Components use Tailwind spacing scales and the global responsive display utilities.
-- **Border Radius:** No shared repository-wide radius scale is defined; most components use sharp or lightly bordered layouts.
+- **Primary Font:** `<TODO: e.g. Inter / system-ui>`
+- **Monospace Font:** `<TODO: e.g. JetBrains Mono / monospace>`
+- **Spacing Rhythm:** Strict `4px` / `8px` multiples (`4, 8, 12, 16, 24, 32, 48, 64`).
+- **Border Radius:** `<TODO: e.g. 6px inputs/buttons, 8px modals/containers>`
 
 ## Reusable UI Component Inventory
+*(Update this table whenever a reusable primitive is created or detected in the UI path)*
 
 | Component | Import Path | Variants / Notes |
 | :--- | :--- | :--- |
-| `Button` | `@/components/ui/Button` | `solid`, `outline`, `ghost`, `accent`; `sm`, `md`, `lg` |
-| `Container` | `@/components/ui/Container` | Responsive max-width section wrapper |
-| `SmartLink` | `@/components/ui/SmartLink` | Internal anchor or external link behavior |
-| `TechBadge` | `@/components/ui/TechBadge` | Technology label rendered from shared tech metadata |
-| `SvgMascot` | `@/components/ui/mascot/SvgMascot` | Sprite mascot with actions and accessory props |
+| `<TODO: Button>` | `<TODO: @ui/button>` | `primary`, `secondary`, `ghost`, `destructive` |
+| `<TODO: Input>` | `<TODO: @ui/input>` | Supports label, helper text, and inline error state |
+| `<TODO: Modal / Dialog>` | `<TODO: @ui/dialog>` | Focus-trapped, Escape-dismissible |
 
 ## State Transition Rules
-- **When `ACTIVE`:** Reuse listed primitives and existing Tailwind tokens. Introduce a new primitive only when no existing component fits.
+- **When `GREENFIELD`:** `product-ux` defines the initial tokens above in the first UI task and updates **Status** to `ACTIVE`.
+- **When `ACTIVE`:** Reuse listed primitives strictly; propose a new primitive only if no existing component fits without forced overrides.

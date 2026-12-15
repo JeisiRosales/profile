@@ -1,34 +1,36 @@
 # Domain Glossary & Business Invariants
 
+> Lazy-loaded business context for `product-ux`, `architect`, `backend`, `frontend`, and `reviewer`. Keep core domain terms and legal/commercial concepts in the project's domain language while mapping them to English code identifiers.
+
 ## Product Scope & Actors
-- **Core Purpose:** Present Jeisi Rosales as a full-stack software developer and convert B2B prospects into project inquiries for custom web, e-commerce, and digital product work.
-- **Primary Locale / Currency:** `es-VE`; project pricing and currency are not stored in this repository.
+- **Core Purpose:** `<TODO: 1–2 sentences explaining the problem solved and target market>`
+- **Primary Locale / Currency:** `<TODO: e.g. es-VE / USD & VES | en-US / USD>`
 
 | Actor / Role | Description | Primary Capabilities |
 | :--- | :--- | :--- |
-| `Visitor / Prospect` | A visitor evaluating services and portfolio work | Browses projects, reads trust indicators, submits a contact request |
-| `Portfolio Owner` | Jeisi Rosales, the professional and service provider | Maintains static portfolio content and receives contact leads |
+| `<TODO: Admin>` | `<TODO: Organization owner or system manager>` | `<TODO: Manages settings, billing, and team members>` |
+| `<TODO: Operator / Member>` | `<TODO: Day-to-day operational user>` | `<TODO: Creates and processes core domain records>` |
 
-## Ubiquitous Language
+## Ubiquitous Language (Domain Glossary)
+*(Map real-world business terminology to exact code/schema identifiers so naming stays consistent across UI, API, and DB)*
 
 | Domain Term | Code Identifier | Definition & Boundaries |
 | :--- | :--- | :--- |
-| `Proyecto / Project` | `Project` | Portfolio work item with category, stack, highlights, deployment date, and optional live/repository links |
-| `Cliente / Client` | `Client` | Person or organization associated with a testimonial or project |
-| `Lead / Contact Request` | `ContactFormValues` | Validated inquiry containing name, email, and message |
-| `Stack & Infra` | `TechKey` / `InfraCategory` | Technology metadata and infrastructure capability grouping |
+| `<TODO: e.g. Comprobante / Invoice>` | `Invoice` | `<TODO: Official billing document issued once a payment is confirmed; immutable after issuance>` |
+| `<TODO: e.g. Suscripción / Plan>` | `Subscription` | `<TODO: Recurring billing cycle tied to an organization workspace>` |
 
-## Business Invariants
-- Contact name must contain at least 2 characters.
-- Contact email must be a valid email address.
-- Contact message must contain at least 10 characters.
-- Contact input must be revalidated server-side before an email is sent.
-- Project and client records are static source-of-truth data; deployment and repository links must not be invented.
+## Business Invariants (Never Violate)
+*(Hard domain rules that must be enforced in Domain/Application layers regardless of UI or API caller)*
+
+- **Ownership & Tenant Isolation:** `<TODO: e.g. Every record belongs to a single workspace/organization; cross-tenant reads or writes are strictly forbidden>`
+- **Financial / Numeric Precision:** `<TODO: e.g. Store monetary amounts as integer minor units (cents) or fixed-precision decimals; never use floating-point math>`
+- **Immutability Rules:** `<TODO: e.g. Finalized/paid records cannot be edited in place; adjustments require a credit note or reversal entry>`
 
 ## Entity Lifecycles & State Transitions
-- Contact request: `form_idle` -> `submitting` -> `success` or `error`.
-- Project filtering: active category is selected locally; `Custom` is the initial view.
+*(Document valid status flows to prevent illegal state jumps)*
+
+- **`<TODO: Order / Request>`:** `draft` -> `pending` -> `approved` -> `completed` *(terminal)* | `cancelled` *(terminal from `draft` or `pending` only)*
+- **`<TODO: Payment>`:** `unpaid` -> `processing` -> `settled` | `failed`
 
 ## Regional & Regulatory Constraints
-- Portfolio copy and metadata are in Spanish and target Venezuela (`es-VE`).
-- No privacy, consent, tax, or data-retention requirements are defined in code.
+- `<TODO: e.g. Tax ID validation rules, invoice numbering sequences, timezone handling (UTC storage, local display)>`

@@ -51,7 +51,7 @@ The installer places reusable kit files (including a copy of this `README.md`) u
 
 ### Execution Lanes
 
-- **Express:** Small, isolated changes. A specialist runs `unslop` and project checks, then appends a signed entry to `.agents/work/<YYYY-MM-DD>/<agent>.md`.
+- **Express:** Small, isolated changes. A specialist runs `unslop` and project checks, then appends a `<= 8`-line entry (including `Agents Used`, files, ticket, and check results) to `.agents/work/<YYYY-MM-DD>/<agent>.md` following `.agents/kit/templates/work/express-log.md`. Use `express.md` only when the change is executed directly in the main chat without a specialist role. The task is not complete until the report exists.
 - **Standard:** Features within the existing architecture. Work is tracked in `.agents/work/<YYYY-MM-DD>/<slug>/plan.md` and pauses for Human Gate 1 after the product/UX specification.
 - **Full:** New domains, schema changes, external integrations, or Greenfield work. It uses both Human Gates and the full architecture, implementation, QA, security, and review pipeline.
 
@@ -61,7 +61,36 @@ Git and Bash are needed to run the shell scripts. `uv` is optional and is only c
 
 ### Agent Access Scopes and Project Safety
 
-`agents/*.md` frontmatter may declare an `access_scope` that `sync-adapters.sh` compiles into provider permissions: `read-only` (`Read, Grep, Glob`; no writes, no terminal) for `reviewer`, and `docs-only` (`Read, Grep, Glob, Write, Edit`; no terminal) for `product-ux`, `architect`, and `security`. On OpenCode, `docs-only` writes are additionally scoped to `.agents/**`. Outside OpenCode, `tools:` cannot restrict paths, so `install.sh` seeds `.claude/settings.json` with a project-wide deny-list (`git push`, `rm -rf`, `pwsh`/`powershell`, `Remove-Item -Recurse`, and `Read`/`Write`/`Edit` of `.env*`); it is created only when missing or with `--force`, and `uninstall.sh --purge` removes it.
+`agents/*.md` frontmatter may declare an `access_scope` that `sync-adapters.sh` compiles into provider-specific permissions:
+
+- **`claude` / `deepseek`:** `read-only` becomes `tools: Read, Grep, Glob` (no writes, no terminal) for `reviewer`; `docs-only` becomes `tools: Read, Grep, Glob, Write, Edit` (no terminal) for `product-ux`, `architect`, and `security`. `tools:` cannot restrict paths, so `install.sh` seeds `.claude/settings.json` with a project-wide deny-list (`git push`, `rm -rf`, `pwsh`/`powershell`, `Remove-Item -Recurse`, and `Read`/`Write`/`Edit` of `.env*`). It is created only when missing or with `--force`, and `uninstall.sh --purge` removes it.
+- **`opencode`:** `read-only` compiles to edit/bash deny permissions; `docs-only` additionally allows writes under `.agents/**`. Terminal access remains denied in both scopes.
+- **`antigravity`:** `read-only` and `docs-only` compile to `commandExecutionPolicy: off` (no terminal execution). The field `tools:` is intentionally omitted to avoid invalid native tool names; `reviewer`'s no-write restriction remains enforced by its prompt guardrails until native tool names are verified.
+
+Antigravity does not read `.claude/settings.json` and has no repository-versioned deny-list. Apply the equivalent protection once in `~/.gemini/antigravity-cli/settings.json` (merge into existing settings) and keep the App's **Request Review** preset enabled as a second gate:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push*)",
+      "Bash(rm -rf*)",
+      "Bash(Remove-Item*-Recurse*)",
+      "Bash(pwsh*git push*)",
+      "Bash(powershell*git push*)",
+      "PowerShell(git push*)",
+      "PowerShell(rm -rf*)",
+      "PowerShell(Remove-Item*-Recurse*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Edit(.env)",
+      "Edit(.env.*)"
+    ]
+  }
+}
+```
 
 The installer and update script use these source settings:
 
@@ -75,12 +104,12 @@ The installer and update script use these source settings:
 | Variable | Required | Description |
 | --- | --- | --- |
 | `AGENTS_PROVIDER` | No | Provider: `antigravity`, `claude`, `deepseek`, or `opencode`. |
-| `MODEL_PRO` | No | Model ID for pro-tier agents (`orchestrator`, `architect`). Falls back to `MODEL_REASONING` if unset. |
-| `MODEL_REASONING` | No | Model ID for reasoning-tier agents (`product-ux`, `security`, `reviewer`). |
-| `MODEL_FAST` | No | Model ID for fast-tier agents (`backend`, `frontend`, `qa`). |
+| `MODEL_PRO` | No | Model selection for pro-tier agents (`orchestrator`, `architect`). Antigravity accepts only `inherit`, `pro`, or `flash` (default `inherit`); other providers expect a model ID. Falls back to `MODEL_REASONING` if unset. |
+| `MODEL_REASONING` | No | Model selection for reasoning-tier agents (`product-ux`, `security`, `reviewer`). Antigravity accepts only `inherit`, `pro`, or `flash` (default `inherit`); other providers expect a model ID. |
+| `MODEL_FAST` | No | Model selection for fast-tier agents (`backend`, `frontend`, `qa`). Antigravity accepts only `inherit`, `pro`, or `flash` (default `flash`); other providers expect a model ID. |
 | `AGENTS_OUT_DIR` | No | Override the generated agent output directory. |
 
-Without model overrides, the generated adapters omit `model` and defer to the host tool's default.
+For Antigravity, defaults are `MODEL_PRO=inherit`, `MODEL_REASONING=inherit`, and `MODEL_FAST=flash`; invalid values emit a `[WARN]` and fall back to those defaults. For `claude`, `deepseek`, and `opencode`, unset model overrides omit `model` and defer to the host tool's default.
 
 ## Local Setup & Scripts
 
@@ -89,7 +118,7 @@ Without model overrides, the generated adapters omit `model` and defer to the ho
 Clone this repository, then install the kit into a project directory:
 
 ```bash
-git clone [https://github.com/JeisiRosales/agents-kit.git](https://github.com/JeisiRosales/agents-kit.git)
+git clone https://github.com/JeisiRosales/agents-kit.git
 cd agents-kit
 bash scripts/install.sh --target /path/to/project --provider antigravity
 ```
@@ -127,7 +156,7 @@ function agents-kit {
         [string[]]$ExtraArgs
     )
 
-    $RepoUrl = "[https://github.com/JeisiRosales/agents-kit.git](https://github.com/JeisiRosales/agents-kit.git)"
+    $RepoUrl = "https://github.com/JeisiRosales/agents-kit.git"
     $GitBash = "C:\Program Files\Git\bin\bash.exe"
 
     if (-not (Test-Path $GitBash)) {
@@ -197,11 +226,17 @@ Reload your profile with `. $PROFILE` (or open a new terminal). All script flags
 
 1. **Configure models (optional):** Edit `.agents/adapters.env` to set `MODEL_PRO`, `MODEL_REASONING`, and `MODEL_FAST`, then run `agents-kit sync` (or `bash .agents/kit/scripts/sync-adapters.sh`).
 2. **Initialize project context:**
-   - **Existing codebase:** Run `@.agents/kit/skills/bootstrap-context/SKILL.md` in your assistant to populate `.agents/context/` from verified repository files.
-   - **Greenfield project:** Start with `@orchestrator` to define the stack and domain before writing code.
-   - **Product scope and sprints (on demand):** Run `@.agents/kit/skills/product-planner/SKILL.md` to write `.agents/context/product.md` and `.agents/context/roadmap.md` (`T-01…` tickets with their lane and state).
-3. **Execute tasks:** Route small fixes through the **Express** lane (`.agents/work/<YYYY-MM-DD>/<agent>.md`) or features through **Standard** / **Full** lanes (`.agents/work/<YYYY-MM-DD>/<slug>/plan.md`).
+   - **Existing codebase:** Run `/bootstrap-context` in Antigravity or `@.agents/kit/skills/bootstrap-context/SKILL.md` in other tools to populate `.agents/context/` from verified repository files.
+   - **Greenfield project:** Start with `orchestrator` (or `@orchestrator`) to define the stack and domain before writing code.
+   - **Product scope and sprints (on demand):** Run `/product-planner` in Antigravity or `@.agents/kit/skills/product-planner/SKILL.md` in other tools to write `.agents/context/product.md` and `.agents/context/roadmap.md` (`T-01…` tickets with their lane and state).
+3. **Execute tasks:** Route small fixes through the **Express** lane (`.agents/work/<YYYY-MM-DD>/<agent>.md`) or features through **Standard** / **Full** lanes (`.agents/work/<YYYY-MM-DD>/<slug>/plan.md`). Before declaring an Express task complete, create or append its daily report with the full `Agents Used` list.
 
 ## Provider Adapter Output
 
-`sync-adapters.sh` writes `antigravity`, `claude`, and `deepseek` agents to `.claude/agents/`. For `opencode`, it writes to `.opencode/agent/` and emits `read-only`/`docs-only` permissions for restricted roles.
+| Provider | Generated outputs | Compiled permissions |
+| --- | --- | --- |
+| `antigravity` | `.agents/agents/*.md`, `.agents/skills/<name>/SKILL.md`, `.agents/rules/*.md` | `commandExecutionPolicy: off` for `read-only` and `docs-only`; no `tools:` field |
+| `claude` / `deepseek` | `.claude/agents/*.md` | `tools:` allow-list for `read-only` and `docs-only` |
+| `opencode` | `.opencode/agent/*.md` | `permission:` edit/bash scopes |
+
+The sync manifest `.agents/.synced-agents` tracks every generated agent, skill, and rule. Switching providers or removing kit content deletes only those managed files and their empty adapter directories; `.agents/context/`, `.agents/work/`, and manually created files are preserved.
