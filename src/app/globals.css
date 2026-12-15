@@ -6,7 +6,8 @@
   --color-secundary: #394E27;
   --color-primary: #2E2910;
   --color-accent: #EB900C;
-  --color-cream: #EEEFE0;
+  --color-cream: #F1E5D1;
+  --color-pink: #f6829e;
 
   /* 2. FUENTES */
   --font-sans: var(--font-syne), sans-serif;
@@ -172,5 +173,51 @@
     .animate-mascot-move {
       --mascot-travel: 30%;
     }
+  }
+}
+
+/* 8. TRUST SECTION: MARQUEE TICKER & GLITCH REVEAL */
+@keyframes marquee-ticker {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes glitch-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 85% 0);
+    transform: translateX(-4px);
+  }
+
+  50% {
+    opacity: 1;
+    clip-path: inset(0 0 35% 0);
+    transform: translateX(2px);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .animate-marquee-ticker {
+    animation: marquee-ticker 18s linear infinite;
+  }
+
+  .animate-marquee-ticker:hover,
+  .animate-marquee-ticker:active {
+    animation-play-state: paused;
+  }
+
+  .animate-glitch-reveal {
+    animation: glitch-reveal 140ms steps(3, end) both;
   }
 }

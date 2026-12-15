@@ -21,6 +21,7 @@
 | `destructive` | Validation and error states | Tailwind `red-500` |
 | `success` | Confirmation states | Green tint with primary text |
 | `secondary` | Secondary brand surfaces | `#394E27 / --color-secundary` |
+| `pink` | Photo frame surface | `#f6829e / --color-pink` |
 
 ## Typography & Spatial Scale
 - **Primary Font:** Syne (`--font-syne`)

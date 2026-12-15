@@ -1,95 +1,196 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { Icon } from "@iconify/react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Container } from "@/components/ui/Container";
-import { TECH_STACK, TechKey } from "@/data/tech.data";
 import { TechBadge } from "@/components/ui/TechBadge";
 import profilePicture from "@public/assets/about/about.jpeg";
+import { INFRA_DATA } from "../data/infra.data";
 
-const FOCUS_KEYS: TechKey[] = [
-    "nextjs",
-    "react",
-    "nestjs",
-    "postgres",
-    "cleanarchitecture",
-    "typescript",
-    "auth",
-    "seo"
-];
+const STACK_COPY: Record<string, { label: string; description: string }> = {
+    frontend: {
+        label: "Frontend",
+        description:
+            "Interfaces rápidas, claras y adaptadas a cualquier pantalla para que tus usuarios encuentren todo sin esfuerzo.",
+    },
+    datos: {
+        label: "Datos y lógica",
+        description:
+            "Bases de datos seguras y reglas de negocio ordenadas para que tu información esté siempre protegida y disponible.",
+    },
+    infra: {
+        label: "Infraestructura",
+        description:
+            "Servidores globales con protección automática para que tu proyecto esté en línea todo el tiempo y cargue rápido.",
+    },
+    workflows: {
+        label: "Calidad y flujo",
+        description:
+            "Pruebas, orden en el código y entregas continuas para que cada mejora salga rápido y sin romper nada.",
+    },
+};
+
+function formatVetTime() {
+    const formatted = new Intl.DateTimeFormat("es-VE", {
+        timeZone: "America/Caracas",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+    }).format(new Date());
+
+    return `${formatted} VET`;
+}
 
 export function AboutSection() {
-    const containerVariants: Variants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+    const [activeTabIndex, setActiveTabIndex] = useState(0);
+    const [vetTime, setVetTime] = useState("--:-- VET");
+
+    useEffect(() => {
+        const updateClock = () => setVetTime(formatVetTime());
+        updateClock();
+        const intervalId = window.setInterval(updateClock, 30_000);
+        return () => window.clearInterval(intervalId);
+    }, []);
+
+    const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+        let nextIndex: number | null = null;
+
+        if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % INFRA_DATA.length;
+        } else if (event.key === "ArrowLeft") {
+            nextIndex = (index - 1 + INFRA_DATA.length) % INFRA_DATA.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = INFRA_DATA.length - 1;
+        }
+
+        if (nextIndex !== null) {
+            event.preventDefault();
+            setActiveTabIndex(nextIndex);
+            document.getElementById(`stack-tab-${INFRA_DATA[nextIndex].id}`)?.focus();
         }
     };
 
-    const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-    };
+    const activeCategory = INFRA_DATA[activeTabIndex];
+    const activeCopy = STACK_COPY[activeCategory.id];
 
     return (
         <section id="sobre-mi">
             <Container>
-                {/* HEADER ESTÁTICO */}
-                <div className="flex flex-col mb-12">
-                    <h2 className="text-h2 uppercase text-primary mb-2">
-                        SOBRE MÍ
-                    </h2>
-                    <p className="text-tech-3 text-primary/80">
-                        &gt;_ STATUS: ACTIVE
-                    </p>
+                <div className="grid grid-cols-1 lg:grid-cols-12 bg-primary/50 p-px">
+                    {/* 01 // SOBRE MÍ */}
+                    <div className="lg:col-span-7 bg-cream text-primary p-6 md:p-8 flex flex-col justify-between gap-6">
+                        <h2 className="text-display uppercase text-primary mb-2">SOBRE MÍ</h2>
+                        <div className="flex flex-col gap-4">
+                            <p className="text-body text-primary/80 leading-relaxed">
+                                Soy Jeisi Rosales, desarrollador Full-Stack comprometido con entregar software de calidad. Me muevo entre la lógica del sistema y los detalles visuales para construir herramientas claras, rápidas y fáciles de usar.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* 02 // UBICACIÓN Y HORARIO */}
+                    <div className="lg:col-span-5 bg-secundary text-cream p-6 md:p-8 flex flex-col justify-between gap-6">
+                        <span className="font-mono text-tech-3 uppercase tracking-wider text-cream/70">
+                            02 // UBICACIÓN Y HORARIO
+                        </span>
+                        <dl className="grid grid-cols-1 gap-3 font-mono text-sm">
+                            <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
+                                <dt className="text-tech-3 uppercase text-cream/70">UBICACIÓN</dt>
+                                <dd className="text-right">Isla de Margarita, VE</dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
+                                <dt className="text-tech-3 uppercase text-cream/70">HORA LOCAL</dt>
+                                <dd className="text-right tabular-nums">{vetTime}</dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-4 border-b border-primary/20 pb-2">
+                                <dt className="text-tech-3 uppercase text-cream/70">DISPONIBILIDAD</dt>
+                                <dd className="flex items-center gap-2 text-right">
+                                    <span className="inline-block w-2 h-2 bg-secundary" aria-hidden="true" />
+                                    <span>Disponible para proyectos</span>
+                                </dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-4">
+                                <dt className="text-tech-3 uppercase text-cream/70">ENFOQUE</dt>
+                                <dd className="text-right">Desarrollo web full stack</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    {/* 03 // JEISI ROSALES */}
+                    <div className="lg:col-span-4 bg-secundary text-cream p-4 md:p-6 flex flex-col justify-between gap-4 border-t border-cream/20">
+                        <span className="font-mono text-tech-3 uppercase tracking-wider text-cream/70">
+                            03 // JEISI_ROSALES.PNG
+                        </span>
+                        <div className="relative overflow-hidden border border-primary/50 aspect-square">
+                            <img
+                                src={profilePicture.src}
+                                alt="Jeisi Rosales"
+                                className="w-full h-full object-cover grayscale contrast-115 hover:grayscale-0 active:grayscale-0 transition-all duration-100"
+                            />
+                        </div>
+                    </div>
+
+                    {/* 04 // STACK */}
+                    <div className="lg:col-span-8 bg-primary text-cream p-6 md:p-8 flex flex-col justify-start gap-6">
+                        <div className="flex items-center justify-between gap-4">
+                            <span className="font-mono text-tech-3 uppercase tracking-wider text-cream/70">
+                                04 // STACK
+                            </span>
+                            <span className="font-mono text-tech-3 text-accent" aria-hidden="true">
+                                _<span className="inline-block animate-pulse">_</span>
+                            </span>
+                        </div>
+
+                        <div
+                            role="tablist"
+                            aria-label="Stack tecnológico"
+                            className="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap gap-4 border-b border-cream/20 pb-3"
+                        >
+                            {INFRA_DATA.map((item, index) => {
+                                const isActive = index === activeTabIndex;
+                                const tabId = `stack-tab-${item.id}`;
+                                const panelId = `stack-panel-${item.id}`;
+                                const label = STACK_COPY[item.id]?.label ?? item.title;
+
+                                return (
+                                    <button
+                                        key={item.id}
+                                        type="button"
+                                        role="tab"
+                                        id={tabId}
+                                        aria-selected={isActive}
+                                        aria-controls={panelId}
+                                        tabIndex={isActive ? 0 : -1}
+                                        onClick={() => setActiveTabIndex(index)}
+                                        onKeyDown={(event) => handleTabKeyDown(event, index)}
+                                        className={`shrink-0 whitespace-nowrap font-mono text-tech-3 uppercase pb-1 transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isActive
+                                            ? "text-accent border-b border-accent"
+                                            : "text-cream/70 hover:text-cream"
+                                            }`}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <div
+                            role="tabpanel"
+                            id={`stack-panel-${activeCategory.id}`}
+                            aria-labelledby={`stack-tab-${activeCategory.id}`}
+                            className="flex flex-col gap-5 text-sm leading-relaxed"
+                        >
+                            <p className="text-lead text-cream/90 leading-relaxed">
+                                {activeCopy?.description ?? activeCategory.description}
+                            </p>
+                            <div className="flex flex-wrap text-cream gap-2">
+                                {activeCategory.techKeys.map((tech) => (
+                                    <TechBadge key={tech} techKey={tech} variant="dark" />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                {/* CONTENIDO ANIMADO */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-50px" }}
-                    className="flex flex-col"
-                >
-                    <motion.div variants={itemVariants} className="mb-16">
-
-                        {/* IMAGEN FLOTANTE (Float Right) */}
-                        <div className="float-right ml-6 md:ml-10 mb-4 w-32 h-32 md:w-48 md:h-48 relative overflow-hidden border border-primary/50 shrink-0">
-                            <img src={profilePicture.src} alt="Jeisi Rosales" className="w-full h-full object-cover" />
-                        </div>
-
-                        {/* TEXTO PRINCIPAL (Envuelve a la imagen) */}
-                        <div className="text-lead font-mono text-primary leading-relaxed">
-                            <p className="inline">
-                                &gt;. Soy Jeisi Rosales. Más allá de las etiquetas, soy un apasionado de la tecnología y un desarrollador Full-Stack comprometido con hacer software bien hecho. Creo en la responsabilidad, la atención al detalle y en construir herramientas que de verdad le faciliten la vida a las personas.
-                            </p>
-
-                            <p className="text-base text-primary/80 mt-8">
-                                Para mí, un buen producto digital debe sentirse natural: robusto en su funcionamiento interno y completamente fluido en las manos de quien lo usa. Disfruto moverme entre la lógica compleja del sistema y los detalles visuales, asegurándome de que todo encaje sin esfuerzo. Más allá de escribir código, valoro mucho la transparencia y la comunicación; me gusta entender a fondo cada proyecto y compartir los avances con claridad, logrando que todo el proceso de desarrollo sea una experiencia tan tranquila y sin fricciones como el resultado final.
-                            </p>
-                        </div>
-
-                        {/* Limpiador de flotación (Asegura que el contenedor no colapse si el texto es muy corto) */}
-                        <div className="clear-both"></div>
-                    </motion.div>
-
-                    {/* Separador y Focus Técnico */}
-                    <motion.div variants={itemVariants} className="border-t border-primary/50 pt-10">
-                        <p className="text-tech-3 text-primary mb-6">
-                            [ FOCUS_TÉCNICO ]
-                        </p>
-
-                        {/* Grid de píldoras técnicas */}
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                            {FOCUS_KEYS.map((key) => (
-                                <TechBadge key={key} techKey={key} />
-                            ))}
-                        </div>
-                    </motion.div>
-
-                </motion.div>
             </Container>
         </section>
     );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { TRUSTED_TESTIMONIALS } from "@/features/home/data/trust.data";
 
 export function TestimonialGlitch({ TRUSTED_TESTIMONIALS_LIST }: { TRUSTED_TESTIMONIALS_LIST: typeof TRUSTED_TESTIMONIALS }) {
@@ -26,25 +25,31 @@ export function TestimonialGlitch({ TRUSTED_TESTIMONIALS_LIST }: { TRUSTED_TESTI
         );
     }
 
+    const current = String(index + 1).padStart(2, "0");
+    const total = String(TRUSTED_TESTIMONIALS_LIST.length).padStart(2, "0");
+
     return (
         <div className="flex flex-col min-h-[120px] justify-between">
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={index}
-                    initial={{ opacity: 0, filter: "blur(10px)", x: -10 }}
-                    animate={{ opacity: 1, filter: "blur(0px)", x: 0 }}
-                    exit={{ opacity: 0, filter: "blur(10px)", x: 10 }}
-                    transition={{ duration: 0.4 }}
-                    className="flex flex-col gap-6"
-                >
-                    <p className="text-lead max-w-4xl">
-                        {TRUSTED_TESTIMONIALS_LIST[index].text}
-                    </p>
+            <div key={index} className="flex flex-col gap-6 animate-glitch-reveal">
+                <p className="text-lead max-w-4xl">
+                    {TRUSTED_TESTIMONIALS_LIST[index].text}
+                </p>
+                <div className="flex items-center justify-between gap-4">
                     <span className="text-subtitle uppercase">
                         {">_"} {TRUSTED_TESTIMONIALS_LIST[index].client}
+                        <span
+                            className="inline-block ml-0.5"
+                            style={{ animation: "blink-caret 1s step-end infinite" }}
+                            aria-hidden="true"
+                        >
+                            _
+                        </span>
                     </span>
-                </motion.div>
-            </AnimatePresence>
+                    <span className="text-subtitle text-primary/60 tabular-nums">
+                        [ {current} / {total} ]
+                    </span>
+                </div>
+            </div>
         </div>
     );
 }

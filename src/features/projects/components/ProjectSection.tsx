@@ -8,14 +8,12 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { PROJECTS } from "../data/projects.data";
 import { ProjectTabs, TabId } from "./ProjectTabs";
 import { ProjectCard } from "./ProjectCard";
-import { StackInfraView } from "./StackInfraView";
 import { SvgMascot } from "@/components/ui/mascot/SvgMascot";
 
 const TABS: { id: TabId; label: string }[] = [
     { id: "Web", label: "WEB" },
     { id: "Tiendas Oline", label: "TIENDAS ONLINE" },
     { id: "Custom", label: "CUSTOM" },
-    { id: "infra", label: "STACK & INFRA" },
 ];
 
 export function ProjectsSection() {
@@ -50,23 +48,19 @@ export function ProjectsSection() {
                 {/* Contenedor con altura mínima para evitar saltos agresivos del DOM */}
                 <div className="min-h-[200px]">
                     <AnimatePresence mode="wait">
-                        {activeTab === "infra" ? (
-                            <StackInfraView key="infra-view" />
-                        ) : (
-                            <div key={`projects-${activeTab}`} className="flex flex-col gap-12">
-                                {filteredProjects.length > 0 ? (
-                                    filteredProjects.map((project) => (
-                                        <ProjectCard key={project.id} project={project} />
-                                    ))
-                                ) : (
-                                    <div className="p-12 border border-dashed border-primary/50 flex items-center justify-center bg-primary/5">
-                                        <p className="text-primary/60 font-mono italic text-center">
-                                            &gt;_ SISTEMA_EN_ESPERA: No hay registros activos en este clúster.
-                                        </p>
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                        <div key={`projects-${activeTab}`} className="flex flex-col gap-12">
+                            {filteredProjects.length > 0 ? (
+                                filteredProjects.map((project) => (
+                                    <ProjectCard key={project.id} project={project} />
+                                ))
+                            ) : (
+                                <div className="p-12 border border-dashed border-primary/50 flex items-center justify-center bg-primary/5">
+                                    <p className="text-primary/60 font-mono italic text-center">
+                                        &gt;_ SISTEMA_EN_ESPERA: No hay registros activos en este clúster.
+                                    </p>
+                                </div>
+                            )}
+                        </div>
                     </AnimatePresence>
                 </div>
 

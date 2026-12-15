@@ -2,8 +2,7 @@
 
 import { ProjectCategory } from "../data/projects.data";
 
-// Fusionamos tus categorías reales con la pestaña extra de infraestructura
-export type TabId = ProjectCategory | "infra";
+export type TabId = ProjectCategory;
 
 interface Tab {
     id: TabId;
