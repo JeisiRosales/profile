@@ -84,7 +84,6 @@ export default async function RootLayout({
     "@type": "Person",
     name: "Jeisi Rosales",
     url: "https://profile.jeisi.workers.dev/",
-    image: "https://profile.jeisi.workers.dev/assets/logos/og-image.jpg",
     jobTitle: meta.jobTitle,
     description: meta.schemaDescription,
     address: {
